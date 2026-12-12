@@ -18,6 +18,7 @@ const REFRESH_SECONDS = 5 * 60;
 
 // 例：15:04:09
 const pad = (n) => String(n).padStart(2, "0");
+const pct = (n) => `${n.toFixed(1)}%`;
 const formatTime = (d) =>
   `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 
@@ -60,6 +61,9 @@ const Votelist = ({ county, handleSelectedArea }) => {
   const areaSelectRef = useRef(null);
   const [selectedArea, setSelectedArea] = useState("");
   const [selectedTown, setSelectedTown] = useState("");
+  const [sortBy, setSortBy] = useState("default");
+  const [scroll, setScroll] = useState({ ratio: 0, visible: 1, atEnd: true });
+  const listRef = useRef(null);
 
   const townname = getTowns(selectedArea);
   const showdata = !findCity(selectedArea)
@@ -78,6 +82,56 @@ const Votelist = ({ county, handleSelectedArea }) => {
   const handletown = (e) => {
     setSelectedTown(e.target.value);
   };
+
+  // 每一列的得票率、總票數，並依選擇的方式排序
+  const listData = showdata.map((item) => ({
+    item,
+    shares: toShares(item),
+    total: item.tsai + item.han + item.song,
+  }));
+  if (sortBy !== "default") {
+    listData.sort((a, b) => b.shares[sortBy] - a.shares[sortBy]);
+  }
+
+  // 列表捲動位置（給右側捲軸和底部淡出提示用）
+  const updateScroll = () => {
+    const el = listRef.current;
+    if (!el) return;
+    const max = el.scrollHeight - el.clientHeight;
+    const next = {
+      ratio: max > 0 ? el.scrollTop / max : 0,
+      visible: el.scrollHeight ? el.clientHeight / el.scrollHeight : 1,
+      atEnd: el.scrollTop >= max - 2,
+    };
+    setScroll((prev) =>
+      prev.ratio === next.ratio &&
+      prev.visible === next.visible &&
+      prev.atEnd === next.atEnd
+        ? prev
+        : next
+    );
+  };
+  const thumbSize = Math.max(12, Math.min(100, scroll.visible * 100));
+
+  // 點捲軸上半 / 下半：往上 / 往下翻一頁
+  const pageScroll = (e) => {
+    const el = listRef.current;
+    if (!el) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickRatio = (e.clientY - rect.top) / rect.height;
+    const direction = clickRatio < scroll.ratio ? -1 : 1;
+    el.scrollBy({ top: direction * el.clientHeight * 0.8, behavior: "smooth" });
+  };
+
+  // 換地區或排序時回到列表最上面
+  useEffect(() => {
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }, [selectedArea, selectedTown, sortBy]);
+
+  // 每次畫面更新後重新計算捲軸（列表長度會變）
+  useEffect(() => {
+    updateScroll();
+  });
 
   const RefreshTime = () => setRefreshKey((k) => k + 1);
 
@@ -150,31 +204,71 @@ const Votelist = ({ county, handleSelectedArea }) => {
         <div id="statusText">
           <RefreshStatus key={refreshKey} onExpire={RefreshTime} />
         </div>
-        <div id="sortList" className="scollbar">
-          {/* ↓一排長條圖塞這裡↓ */}
-          {showdata.map((item) => {
-            const shares = toShares(item);
-            const pct = (n) => `${n.toFixed(1)}%`;
+        {/* ↓圖例 + 排序↓ */}
+        <div className="listToolbar">
+          <ul className="listLegend" aria-label="圖例">
+            {CANDIDATES.map((c) => (
+              <li key={c.id}>
+                <span style={{ backgroundColor: c.color }}></span>
+                {c.name}
+              </li>
+            ))}
+          </ul>
+          <label className="listSort">
+            排序
+            <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+              <option value="default">依地區</option>
+              {CANDIDATES.map((c) => (
+                <option key={c.key} value={c.key}>
+                  {c.name}得票率
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div
+          id="sortList"
+          className={`scollbar ${scroll.atEnd ? "" : "hasMore"}`}
+          ref={listRef}
+          onScroll={updateScroll}
+          tabIndex={0}
+          aria-label="各地區得票率列表"
+        >
+          {listData.map(({ item, shares, total }) => {
+            const winner = CANDIDATES.reduce((a, b) =>
+              shares[b.key] > shares[a.key] ? b : a
+            );
             return (
               <div key={item.area} className="listChart">
-                <h4>{item.area}</h4>
-                <div className="nums-vote">
-                  <div
-                    className="chart_green"
-                    title={`蔡英文 ${pct(shares.tsai)}`}
-                    style={{ width: pct(shares.tsai) }}
-                  ></div>
-                  <div
-                    className="chart_blue"
-                    title={`韓國瑜 ${pct(shares.han)}`}
-                    style={{ width: pct(shares.han) }}
-                  ></div>
-                  <div
-                    className="chart_orange"
-                    title={`宋楚瑜 ${pct(shares.song)}`}
-                    style={{ width: pct(shares.song) }}
-                  ></div>
+                <div className="listHead">
+                  <h4>{item.area}</h4>
+                  <span className="listTotal">
+                    {total.toLocaleString()} 票
+                  </span>
                 </div>
+                <div className="nums-vote" aria-hidden="true">
+                  {CANDIDATES.map((c) => (
+                    <div
+                      key={c.key}
+                      style={{
+                        width: pct(shares[c.key]),
+                        backgroundColor: c.color,
+                      }}
+                    ></div>
+                  ))}
+                </div>
+                <ul className="listPcts">
+                  {CANDIDATES.map((c) => (
+                    <li
+                      key={c.key}
+                      className={c.id === winner.id ? "isWinner" : ""}
+                      aria-label={`${c.name} ${pct(shares[c.key])}`}
+                    >
+                      <span style={{ backgroundColor: c.color }}></span>
+                      {c.name[0]} {pct(shares[c.key])}
+                    </li>
+                  ))}
+                </ul>
               </div>
             );
           })}
@@ -198,7 +292,16 @@ const Votelist = ({ county, handleSelectedArea }) => {
         >
           <img src={Refresh} alt="" />
         </div>
-        <div id="cScroll"></div>
+        {/* 捲軸：跟著列表位置移動，點上半 / 下半可以翻頁 */}
+        <div id="cScroll" onClick={pageScroll} aria-hidden="true">
+          <div
+            className="scrollThumb"
+            style={{
+              height: `${thumbSize}%`,
+              top: `${scroll.ratio * (100 - thumbSize)}%`,
+            }}
+          ></div>
+        </div>
         <div
           className="circleOF"
           id="cInfor"
@@ -220,7 +323,9 @@ const Votelist = ({ county, handleSelectedArea }) => {
               </li>
             ))}
           </ul>
-          <p>長條越長，代表該區得票率越高；滑鼠移到長條上可以看到百分比。</p>
+          <p>
+            每一列是該地區三位候選人的得票率，粗體是該區得票最高的人。用「排序」可以看出每位候選人在哪裡最強。
+          </p>
           <p>資料為 2020 年總統大選最終結果，來源：政府資料開放平台。</p>
           <button type="button" onClick={() => setShowInfo(false)}>
             知道了

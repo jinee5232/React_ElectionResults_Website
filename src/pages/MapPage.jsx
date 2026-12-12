@@ -97,12 +97,13 @@ const MapPage = () => {
                   {CANDIDATES.map((c) => (
                     <p
                       key={c.id}
-                      className="barSegment"
+                      className={`barSegment ${
+                        c.id === candidateId ? "isSelected" : ""
+                      }`}
                       title={`${c.name} ${shares[c.key].toFixed(1)}%`}
                       style={{
                         width: `${shares[c.key]}%`,
                         background: c.color,
-                        opacity: c.id === candidateId ? 1 : 0.35,
                       }}
                     >
                       {shares[c.key] >= 8 ? `${shares[c.key].toFixed(1)}%` : ""}

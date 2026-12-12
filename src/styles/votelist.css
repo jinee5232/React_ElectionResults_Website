@@ -120,7 +120,7 @@
   height: 60px;
   display: flex;
   align-items: center;
-  margin: 20px 0;
+  margin: 8px 0 4px;
 }
 #statusText > p {
   font-size: 16px;
@@ -139,7 +139,8 @@
 /* ↓那堆長條圖的底和框↓ */
 #sortList {
   width: 100%;
-  height: 80%;
+  flex: 1;
+  min-height: 0;
   border-radius: 26px;
   display: flex;
   flex-direction: column;
@@ -241,24 +242,26 @@
 .listChart {
   display: flex;
   flex-direction: column;
-  margin: 5px auto;
-  height: 70px;
+  margin: 4px auto;
   width: 90%;
-  padding: 5px 0;
+  padding: 8px 0;
   h4 {
-    font-size: 28px;
-    left: 0;
-    line-height: 32px;
+    font-size: 22px;
+    line-height: 28px;
     margin: 0;
+    color: #2a2550;
   }
   .nums-vote {
     display: flex;
     width: 100%;
-    height: 30px;
-    margin: 5px auto;
-    line-height: 30px;
-    text-align: center;
+    height: 22px;
+    margin: 6px auto 4px;
+    border-radius: 4px;
+    overflow: hidden;
     align-items: center;
+    div {
+      height: 100%;
+    }
     .chart_green {
       height: 100%;
       background-color: #1b9431;
@@ -398,4 +401,110 @@
   background: none;
   color: #363062;
   cursor: pointer;
+}
+
+/* ↓列表上方：圖例 + 排序↓ */
+.listToolbar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.listLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #2a2550;
+  font-size: 14px;
+  font-weight: 700;
+}
+.listLegend li,
+.listPcts li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.listLegend span,
+.listPcts span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.listSort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #2a2550;
+  font-size: 14px;
+  font-weight: 700;
+}
+.listSort select {
+  padding: 4px 8px;
+  border: 1px solid #827397;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #2a2550;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ↓每一列：名稱 + 總票數、百分比↓ */
+.listHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.listTotal {
+  color: #4a4470;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.listPcts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #2a2550;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.listPcts .isWinner {
+  font-weight: 700;
+}
+
+/* ↓還沒捲到底時，底部淡出提示還有內容↓ */
+#sortList.hasMore {
+  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
+  mask-image: linear-gradient(to bottom, #000 85%, transparent);
+}
+#sortList:focus-visible {
+  outline: 3px solid #f7d518;
+  outline-offset: 2px;
+}
+
+/* ↓右側捲軸（跟著列表移動）↓ */
+#cScroll {
+  position: relative;
+  cursor: pointer;
+}
+.scrollThumb {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  border-radius: 20px;
+  background-color: #b7aed0;
+  transition: top 0.1s linear;
+}
+#cScroll:hover .scrollThumb {
+  background-color: #827397;
 }
