@@ -230,8 +230,9 @@
   height: 100%;
   display: flex;
   justify-content: flex-start;
+  position: relative;
 }
-#listChart {
+.listChart {
   display: flex;
   flex-direction: column;
   margin: 5px auto;
@@ -302,4 +303,52 @@
     height: 100%;
     margin-right: 0;
   }
+}
+
+/* ↓說明視窗（右側 i 按鈕）↓ */
+.infoPanel {
+  position: absolute;
+  right: 70px;
+  bottom: 0;
+  z-index: 10;
+  width: 280px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 16px rgba(54, 48, 98, 0.25);
+  color: #363062;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.infoPanel h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.infoPanel ul {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.infoPanel li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.infoPanel li span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+}
+.infoPanel p {
+  margin: 0 0 6px;
+  color: #666;
+}
+.infoPanel button {
+  margin-top: 4px;
+  padding: 4px 14px;
+  border: 1px solid #827397;
+  border-radius: 14px;
+  background: none;
+  color: #363062;
+  cursor: pointer;
 }

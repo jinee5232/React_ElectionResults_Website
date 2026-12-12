@@ -1,113 +1,100 @@
-import React, { useState, useEffect } from "react";
-
-import moment from "moment";
+import { useState, useEffect, useRef } from "react";
 import "../styles/votelist.css";
-import CITY_URL from "../assets/json/area_vote.json";
 import Information from "/icon/icon_information.png";
 import Refresh from "/icon/icon_refresh.png";
 import Search from "/icon/icon_search.png";
+import {
+  CITY_LIST,
+  COUNTY_TOTALS,
+  findCity,
+  getTowns,
+  toShares,
+} from "../data/votes.js";
+import { CANDIDATES } from "../data/candidates.js";
+import { clickable } from "../utils/a11y.js";
 
-const votelist = ({ county, handleSelectedArea }) => {
-  const [timer, setTimer] = useState(
-    moment(new Date().getTime()).format("YYYY年MM月DD日 HH時mm分ss秒")
+// 每幾秒自動更新一次
+const REFRESH_SECONDS = 5 * 60;
+
+// 例：2026年12月12日 15時04分09秒（取代原本的 moment）
+const pad = (n) => String(n).padStart(2, "0");
+const formatTime = (d) =>
+  `${d.getFullYear()}年${pad(d.getMonth() + 1)}月${pad(d.getDate())}日 ` +
+  `${pad(d.getHours())}時${pad(d.getMinutes())}分${pad(d.getSeconds())}秒`;
+
+/*
+ * 更新時間 + 倒數。每秒更新只重新渲染這個小元件，不會牽動整個列表。
+ * 父元件改變 key 就會重新掛載 → 時間更新、倒數重來。
+ */
+const RefreshStatus = ({ onExpire }) => {
+  const [updatedAt] = useState(() => formatTime(new Date()));
+  const [remaining, setRemaining] = useState(REFRESH_SECONDS);
+
+  useEffect(() => {
+    const id = setInterval(() => setRemaining((r) => r - 1), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    if (remaining <= 0) onExpire();
+  }, [remaining, onExpire]);
+
+  const left = Math.max(0, remaining);
+  return (
+    <p id="refresh-time">
+      上次更新時間：{updatedAt} <br />
+      倒數下次更新時間：{pad(Math.floor(left / 60))}分{pad(left % 60)}秒
+    </p>
   );
-  const [selectedArea, setSelectedArea] = useState("");
-  const [refresh, setRefresh] = useState(0);
-  const [townname, setTownname] = useState([]);
-  const [showdata, setShowdata] = useState([]);
-  // const [CitydataA, setCitydata] = useState([]);
-  const handlecountry = (e) => {
-    const getcountryId = e.target.value;
+};
 
-    // setCitydata(getcountryId);
-    // console.log(setCitydata);
-    document.getElementById("town").value = ""; // 或者您可以將 '' 替換為您想要的預設值
-    if (getcountryId !== "") {
-      // 尋找縣市有沒有符合，生出列表
-      const getStatedata = CITY_URL.find(
-        (country) => country.CityName === getcountryId
-      ).AreaList;
-      const filterData = getStatedata.filter((item) => {
-        if (item.area !== undefined) {
-          return item;
-        }
-      });
-      // console.log(filterData);
-      setTownname(filterData);
-      setShowdata(filterData);
-      handletown(e);
-    } else {
-      // 清空townname，顯示所有縣市的數據
-      setTownname([]);
-      setShowdata(Totaldata2);
-    }
-    handleSelectedArea(getcountryId);
-    // setTownname(null);
+const Votelist = ({ county, handleSelectedArea }) => {
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [showInfo, setShowInfo] = useState(false);
+  const areaSelectRef = useRef(null);
+  const [selectedArea, setSelectedArea] = useState("");
+  const [selectedTown, setSelectedTown] = useState("");
+
+  const townname = getTowns(selectedArea);
+  const showdata = !findCity(selectedArea)
+    ? COUNTY_TOTALS
+    : selectedTown
+    ? townname.filter((item) => item.area === selectedTown)
+    : townname;
+
+  const handlecountry = (e) => {
+    const value = e.target.value;
+    setSelectedArea(value);
+    setSelectedTown("");
+    handleSelectedArea(value);
   };
-  //過濾掉區和鄉undefined
 
   const handletown = (e) => {
-    if (townname !== "") {
-      const gettownId = e.target.value;
-      const getAreadata = townname.find((item) => item.area === gettownId);
+    setSelectedTown(e.target.value);
+  };
 
-      if (getAreadata !== undefined) {
-        setShowdata([getAreadata]);
-      }
+  const RefreshTime = () => setRefreshKey((k) => k + 1);
+
+  // 搜尋鈕：跳到縣市選單並展開（瀏覽器不支援展開時只會選到它）
+  const focusSearch = () => {
+    const select = areaSelectRef.current;
+    if (!select) return;
+    select.focus();
+    try {
+      select.showPicker?.();
+    } catch {
+      // 部分瀏覽器不允許程式展開下拉選單，維持只 focus
     }
   };
-  // console.log(showdata);
 
-  const RefreshTime = () => {
-    setTimer(
-      moment(new Date().getTime()).format("YYYY年MM月DD日 HH時mm分ss秒")
-    );
-  };
-  const Totaldata = CITY_URL.map((city) =>
-    city.AreaList.find((area) => area.total)
-  ).filter(Boolean);
-  const Totaldata2 = Totaldata.map((item) => ({
-    area: item.total,
-    song: item.song,
-    han: item.han,
-    tsai: item.tsai,
-  }));
+  // 從地圖點選縣市時，同步下拉選單
   useEffect(() => {
-    setShowdata(Totaldata2);
-    // console.log(Totaldata2);
-  }, []);
-  //時間更新
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      setRefresh((r) => r + 1);
-      RefreshTime();
-    }, 30000);
-    return () => {
-      clearTimeout(timeoutId);
-    };
-  }, [refresh]);
-  // function drawBarChart(){
-  //   d3.select('.chart svg').remove();
-  useEffect(() => {
-    //console.log(county);
-    if (county !== null) {
-      //console.log(county);
-      const getStatedata = CITY_URL.find(
-        (country) => country.CityName === county
-      ).AreaList;
-      const filterData = getStatedata.filter((item) => {
-        if (item.area !== undefined) {
-          return item;
-        }
-      });
-      setTownname(filterData);
-      setShowdata(filterData);
-      setSelectedArea(county);
-    }
+    if (county === null) return;
+    setSelectedArea(findCity(county)?.CityName ?? "");
+    setSelectedTown("");
   }, [county]);
-  //   const
-  // }
-  // 右邊的列表+按鈕  start
+
+  // 右邊的列表+按鈕
   return (
     <div id="voteList">
       <div id="searchList">
@@ -118,16 +105,17 @@ const votelist = ({ county, handleSelectedArea }) => {
               name="area"
               className="area-town"
               id="area"
+              ref={areaSelectRef}
+              aria-label="選擇縣市"
               onChange={(e) => handlecountry(e)}
-              value={selectedArea} // 将 selectedArea 作为 value 属性
+              value={selectedArea}
             >
               <option value="">請選擇</option>
-              {CITY_URL.map((getcity, index) => (
+              {CITY_LIST.map((getcity, index) => (
                 <option value={getcity.CityName} key={index}>
                   {getcity.CityName}
                 </option>
               ))}
-              {/* 渲染縣市選單 */}
             </select>
           </div>
           <div className="select-area town">
@@ -135,10 +123,11 @@ const votelist = ({ county, handleSelectedArea }) => {
               name="town"
               className="area-town"
               id="town"
+              aria-label="選擇鄉鎮市區"
               onChange={(e) => handletown(e)}
+              value={selectedTown}
             >
               <option value="">請選擇</option>
-              {/* {townname} */}
               {townname.map((getTown, index) => (
                 <option
                   value={getTown.area}
@@ -148,41 +137,37 @@ const votelist = ({ county, handleSelectedArea }) => {
                   {getTown.area}
                 </option>
               ))}
-              {/* 渲染鄉鎮市區選單 */}
             </select>
           </div>
         </div>
         {/* ↓放更新時間和頻率↓ */}
         <div id="statusText">
-          <p id="refresh-time">
-            上次更新時間：{timer} <br />
-            倒數下次更新時間：05分00秒
-          </p>
+          <RefreshStatus key={refreshKey} onExpire={RefreshTime} />
         </div>
         <div id="sortList" className="scollbar">
           {/* ↓一排長條圖塞這裡↓ */}
-          {showdata.map((item, index) => {
-            const GT = item.area;
-            const Tsai = Number(item.tsai);
-            const Han = Number(item.han);
-            const Song = Number(item.song);
-            // console.log(item.tsai, item.han, item.song);
-            // console.log(Tsai, Han, Song);
-            const a = ((Tsai / (Tsai + Han + Song)) * 100).toFixed(1) + "%";
-            const b = ((Han / (Tsai + Han + Song)) * 100).toFixed(1) + "%";
-            const c = ((Song / (Tsai + Han + Song)) * 100).toFixed(1) + "%";
-            // console.log(a, b, c);
+          {showdata.map((item) => {
+            const shares = toShares(item);
+            const pct = (n) => `${n.toFixed(1)}%`;
             return (
-              <div key={index} id="listChart">
+              <div key={item.area} className="listChart">
                 <h4>{item.area}</h4>
-                <div className="nums-vote" id="nums-vote">
+                <div className="nums-vote">
                   <div
                     className="chart_green"
-                    alt={item.tsai}
-                    style={{ width: `${a}` }}
+                    title={`蔡英文 ${pct(shares.tsai)}`}
+                    style={{ width: pct(shares.tsai) }}
                   ></div>
-                  <div className="chart_blue" style={{ width: `${b}` }}></div>
-                  <div className="chart_orange" style={{ width: `${c}` }}></div>
+                  <div
+                    className="chart_blue"
+                    title={`韓國瑜 ${pct(shares.han)}`}
+                    style={{ width: pct(shares.han) }}
+                  ></div>
+                  <div
+                    className="chart_orange"
+                    title={`宋楚瑜 ${pct(shares.song)}`}
+                    style={{ width: pct(shares.song) }}
+                  ></div>
                 </div>
               </div>
             );
@@ -191,19 +176,53 @@ const votelist = ({ county, handleSelectedArea }) => {
       </div>
       {/* ↓右邊那一列按鈕↓ */}
       <div id="voteListBtn">
-        <div className="circleOF" id="cSearch">
+        <div
+          className="circleOF"
+          id="cSearch"
+          {...clickable(focusSearch)}
+          aria-label="搜尋縣市"
+        >
           <img src={Search} alt="" />
         </div>
-        <div className="circleOF" id="cRefresh" onClick={RefreshTime}>
+        <div
+          className="circleOF"
+          id="cRefresh"
+          {...clickable(RefreshTime)}
+          aria-label="立即更新"
+        >
           <img src={Refresh} alt="" />
         </div>
         <div id="cScroll"></div>
-        <div className="circleOF" id="cInfor">
+        <div
+          className="circleOF"
+          id="cInfor"
+          {...clickable(() => setShowInfo((v) => !v))}
+          aria-label="說明"
+          aria-expanded={showInfo}
+        >
           <img src={Information} alt="" />
         </div>
       </div>
+      {showInfo && (
+        <div className="infoPanel" role="note">
+          <h4>怎麼看這張表？</h4>
+          <ul>
+            {CANDIDATES.map((c) => (
+              <li key={c.id}>
+                <span style={{ backgroundColor: c.color }}></span>
+                {c.name}（{c.party}）
+              </li>
+            ))}
+          </ul>
+          <p>長條越長，代表該區得票率越高；滑鼠移到長條上可以看到百分比。</p>
+          <p>資料為 2020 年總統大選最終結果，來源：政府資料開放平台。</p>
+          <button type="button" onClick={() => setShowInfo(false)}>
+            知道了
+          </button>
+        </div>
+      )}
     </div>
   );
 };
 
-export default votelist;
+export default Votelist;

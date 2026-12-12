@@ -159,12 +159,19 @@
 }
 
 /* ↑一排投票率↑ */
-#barChart {
-  position: absolute;
-  z-index: 0;
+.barSegment {
   height: 100%;
-  right: 0;
-  top: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity 0.3s, width 0.3s;
 }
 /* ↓開票狀態↓ */
 #voteStatus {
@@ -208,15 +215,6 @@
 .partySquare {
   width: 20px;
   height: 20px;
-}
-#squareColor1 {
-  background-color: #1b9431;
-}
-#squareColor2 {
-  background-color: #000095;
-}
-#squareColor3 {
-  background-color: #ff6310;
 }
 /* ↑政黨顏色↑ */
 /* ↑左邊地圖卡片的部分↑ */
@@ -262,9 +260,7 @@
   }
   /* ↓地區名稱和候選人名和投票率和得票數↓ */
   /* ↓政黨顏色↓ */
-  #Green_dom,
-  #Blue_dom,
-  #Orange_dom {
+  #partyColor > div {
     display: flex;
     flex-direction: column;
   }

@@ -1,7 +1,7 @@
-import React, { useRef, useState } from "react";
-// import { EffectCube } from "swiper";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
+import { clickable } from "../utils/a11y.js";
 import { Swiper, SwiperSlide } from "swiper/react";
-// import "swiper/swiper-bundle.min.mjs";
 import "swiper/css";
 import "swiper/css/effect-cards";
 import "swiper/css/navigation";
@@ -9,9 +9,9 @@ import "../styles/carousel.css";
 import "swiper/css/pagination";
 import left_rectangle from "../assets/homepage/left_rectangle.png";
 import right_rectangle from "../assets/homepage/right_rectangle.png";
-import cadicate_T2 from "../assets/homepage/cadicate_T2.png";
-import cadicate_H2 from "../assets/homepage/cadicate_H2.png";
-import cadicate_S2 from "../assets/homepage/cadicate_S2.png";
+import cadicate_T2 from "../assets/homepage/cadicate_T2.webp";
+import cadicate_H2 from "../assets/homepage/cadicate_H2.webp";
+import cadicate_S2 from "../assets/homepage/cadicate_S2.webp";
 import slogan_1 from "../assets/homepage/slogan_1.png";
 import slogan_2 from "../assets/homepage/slogan_2.png";
 import slogan_3 from "../assets/homepage/slogan_3.png";
@@ -22,36 +22,10 @@ import {
   Pagination,
   Controller,
 } from "swiper/modules";
-const carousel = () => {
+const Carousel = () => {
   const [firstSwiper, setFirstSwiper] = useState(null);
   const [secondSwiper, setSecondSwiper] = useState(null);
-  // Initialize Swiper
-  // var mySwiper1 = new Swiper(".mySwiper1", {
-  //   effect: "cards",
-  //   grabCursor: true, // 屬標覆蓋Swiper時變成手掌形狀，拖動時變成抓手形狀。
-  //   loop: true,
-  //   allowTouchMove: true,
-  //   navigation: {
-  //     nextEl: ".swiper-button-next",
-  //     prevEl: ".swiper-button-prev",
-  //   },
-  //   autoplay: {
-  //     delay: 3000,
-  //     pauseOnMouseEnter: true,
-  //   },
-  // });
-
-  // var mySwiper2 = new Swiper(".mySwiper2", {
-  //   grabCursor: true,
-  //   loop: true,
-  //   allowTouchMove: true,
-  //   currentClass: "swiper-pagination-current",
-  //   controller: {
-  //     control: mySwiper1,
-  //   },
-  // });
-
-  // mySwiper1.controller.control = mySwiper2;
+  const { openOverlay } = useOutletContext() ?? {};
   return (
     <div className="swiper-container">
       <img className="left-rect" src={left_rectangle} alt="" />
@@ -73,13 +47,28 @@ const carousel = () => {
       >
         <div className="swiper-wrapper">
           <SwiperSlide className="swiper-slide sShadow">
-            <img src={cadicate_T2} alt="" onclick="open01()" />
+            <img
+              src={cadicate_T2}
+              alt="蔡英文（點擊看介紹）"
+              style={{ cursor: "pointer" }}
+              {...clickable(() => openOverlay?.(0))}
+            />
           </SwiperSlide>
           <SwiperSlide className="swiper-slide sShadow">
-            <img src={cadicate_H2} alt="" onclick="open02()" />
+            <img
+              src={cadicate_H2}
+              alt="韓國瑜（點擊看介紹）"
+              style={{ cursor: "pointer" }}
+              {...clickable(() => openOverlay?.(1))}
+            />
           </SwiperSlide>
           <SwiperSlide className="swiper-slide sShadow">
-            <img src={cadicate_S2} alt="" onclick="open03()" />
+            <img
+              src={cadicate_S2}
+              alt="宋楚瑜（點擊看介紹）"
+              style={{ cursor: "pointer" }}
+              {...clickable(() => openOverlay?.(2))}
+            />
           </SwiperSlide>
 
           {/* Navigation buttons */}
@@ -115,4 +104,4 @@ const carousel = () => {
   );
 };
 
-export default carousel;
+export default Carousel;

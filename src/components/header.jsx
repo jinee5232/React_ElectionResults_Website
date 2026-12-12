@@ -1,87 +1,124 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/header.css";
 import Bigicon from "../assets/Svg/font_big.svg?react";
 import Smallicon from "../assets/Svg/font_small.svg?react";
-import Instrgram from "/icon/Instagram.png";
+import Shareicon from "../assets/Svg/share.svg?react";
+import Instagram from "/icon/Instagram.png";
 import Twitter from "/icon/TwitterX.png";
 import Facebook from "/icon/Facebook.png";
 import Livephoto from "/icon/headphones2.png";
 import Line from "/icon/LINE.png";
 import Plurk from "/icon/Plurk.png";
-import Shareicon from "../assets/Svg/share.svg?react";
-const header = ({ headerToLayout }) => {
-  // const Image = {
-  //   livephoto: require("../../public/icon/headphones2.png"),
-  // };
+import { CANDIDATES } from "../data/candidates.js";
+import { clickable } from "../utils/a11y.js";
+import { shareTo } from "../utils/share.js";
+
+const SOCIAL_ICONS = [
+  { src: Facebook, platform: "facebook", label: "分享到 Facebook" },
+  { src: Instagram, platform: "instagram", label: "分享到 Instagram" },
+  { src: Twitter, platform: "twitter", label: "分享到 X" },
+  { src: Line, platform: "line", label: "分享到 LINE" },
+  { src: Plurk, platform: "plurk", label: "分享到噗浪" },
+];
+
+const Header = ({
+  headerToLayout,
+  onShareResult,
+  onFontSmaller,
+  onFontBigger,
+  canSmaller,
+  canBigger,
+}) => {
   const [sharebtn, setsharebtn] = useState(false);
   const [shareMove, setShareMove] = useState(false);
   const [sidebaropen, setSidebar] = useState(false);
-  // const [ClickTouch, setClickTouch] = useState(0);
-  const sendMove = () => {
-    setShareMove(true);
-    setsharebtn(false);
+
+  const isShareOpen = shareMove && !sharebtn;
+
+  // 分享列滑入 / 滑出（再按一次分享鈕也會收起來）
+  const toggleShare = () => {
+    if (isShareOpen) {
+      setsharebtn(true);
+    } else {
+      setShareMove(true);
+      setsharebtn(false);
+    }
   };
-  const setBack = () => {
+
+  const handleShare = async (platform) => {
     setsharebtn(true);
+    onShareResult?.(await shareTo(platform));
   };
-  // const setTouch = (value) => {
-  //   setClickTouch(value);
-  //   headerToLayout(ClickTouch);
-  //   console.log(value);
-  // };
+
+  const openCandidate = (id) => {
+    setSidebar(false);
+    headerToLayout(true, id);
+  };
+
+  // 桌機版選單和漢堡選單共用
+  const menuItems = (
+    <>
+      <li>
+        <Link to="mappage" onClick={() => setSidebar(false)}>
+          <img src={Livephoto} alt="" />
+          開票地圖
+        </Link>
+      </li>
+      {CANDIDATES.map((c) => (
+        <li key={c.id}>
+          <a
+            {...clickable(() => openCandidate(c.id))}
+            aria-label={`${c.nickname}（${c.name}介紹）`}
+          >
+            {c.nickname}
+          </a>
+        </li>
+      ))}
+    </>
+  );
 
   return (
     <div className="HBG">
       <header className="isTop">
         <div className="wrap">
           <div className="logo">
-            <Link to="/">
+            <Link to="/" aria-label="回首頁">
               <div id="logo_img"></div>
-              {/* <img
-                  src={{ Img }}
-                  onMouseEnter={LOGOChange}
-                  onMouseLeave={LOGOback}
-                  alt=""
-                /> */}
             </Link>
           </div>
-          <nav>
-            <ul className="menu">
-              <li>
-                <Link to="mappage">
-                  <img src={Livephoto} alt="" />
-                  開票地圖
-                </Link>
-              </li>
-              <li onClick={() => headerToLayout(true, 0)}>
-                <a>辣小英</a>
-              </li>
-              <li onClick={() => headerToLayout(true, 1)}>
-                <a>韓導</a>
-              </li>
-              <li onClick={() => headerToLayout(true, 2)}>
-                <a>辣個男人</a>
-              </li>
-            </ul>
+          <nav aria-label="主選單">
+            <ul className="menu">{menuItems}</ul>
           </nav>
           <ul className="socialList">
             <li>
-              <a className="btnFontSize">
-                {/* <img src={Smallicon} className="smallIcon" alt="" /> */}
-                <Smallicon className="smallIcon"></Smallicon>
+              <a
+                className="btnFontSize"
+                {...clickable(onFontSmaller)}
+                aria-label="縮小字體"
+                aria-disabled={!canSmaller}
+              >
+                <Smallicon className="smallIcon" />
               </a>
             </li>
             <li>
-              <a className="btnFontSize">
-                {/* <img src={Bigicon} className="bigIcon" alt="" /> */}
-                <Bigicon className="bigIcon"></Bigicon>
+              <a
+                className="btnFontSize"
+                {...clickable(onFontBigger)}
+                aria-label="放大字體"
+                aria-disabled={!canBigger}
+              >
+                <Bigicon className="bigIcon" />
               </a>
             </li>
             <li>
-              <a className="btn-share" onClick={sendMove}>
-                {/* <img src={Shareicon} className="shareIcon" alt="" /> */}
-                <Shareicon className="shareIcon"></Shareicon>
+              <a
+                className="btn-share"
+                {...clickable(toggleShare)}
+                aria-label="分享"
+                aria-expanded={isShareOpen}
+              >
+                <Shareicon className="shareIcon" />
               </a>
             </li>
           </ul>
@@ -89,6 +126,8 @@ const header = ({ headerToLayout }) => {
             type="button"
             className="menuOpenBtn"
             onClick={() => setSidebar(!sidebaropen)}
+            aria-label={sidebaropen ? "關閉選單" : "開啟選單"}
+            aria-expanded={sidebaropen}
           >
             <span></span>
           </button>
@@ -102,36 +141,25 @@ const header = ({ headerToLayout }) => {
               : ""
           }`}
         >
-          <img onClick={setBack} src={Facebook} alt="facebook" />
-          <img onClick={setBack} src={Instrgram} alt="instagram" />
-          <img onClick={setBack} src={Twitter} alt="twitter" />
-          <img onClick={setBack} src={Line} alt="line" />
-          <img onClick={setBack} src={Plurk} alt="plurk" />
+          {SOCIAL_ICONS.map((icon) => (
+            <img
+              key={icon.platform}
+              src={icon.src}
+              alt={icon.label}
+              title={icon.label}
+              {...clickable(() => handleShare(icon.platform))}
+              tabIndex={isShareOpen ? 0 : -1}
+            />
+          ))}
         </div>
-        {sidebaropen ? (
+        {sidebaropen && (
           <div className="hameSidebar">
-            <ul className="menu">
-              <li>
-                <Link to="mappage">
-                  <img src={Livephoto} alt="" />
-                  開票地圖
-                </Link>
-              </li>
-              <li onClick={() => headerToLayout(true, 0)}>
-                <a>辣小英</a>
-              </li>
-              <li onClick={() => headerToLayout(true, 1)}>
-                <a>韓導</a>
-              </li>
-              <li onClick={() => headerToLayout(true, 2)}>
-                <a>辣個男人</a>
-              </li>
-            </ul>
+            <ul className="menu">{menuItems}</ul>
           </div>
-        ) : null}
+        )}
       </header>
     </div>
   );
 };
 
-export default header;
+export default Header;
