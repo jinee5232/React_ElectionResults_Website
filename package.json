@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "moment": "^2.30.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.22.2",
@@ -18,15 +17,16 @@
     "vite-plugin-svgr": "^4.2.0"
   },
   "devDependencies": {
-    "@svgr/webpack": "^8.1.0",
     "@types/react": "^18.2.56",
     "@types/react-dom": "^18.2.19",
     "@vitejs/plugin-react": "^4.2.1",
-    "babel-plugin-react-svg": "^3.0.3",
     "eslint": "^8.56.0",
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
     "vite": "^5.1.4"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
   }
 }

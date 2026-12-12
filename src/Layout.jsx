@@ -1,32 +1,81 @@
-import React, { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Header from "./components/header.jsx";
 import Footer from "./components/footer.jsx";
 import Overlay from "./components/overlayWin.jsx";
+import { SHARE_MESSAGES } from "./utils/share.js";
 import "./styles/style.css";
+
+// 字體大小的段數（1 = 原始大小）
+const FONT_STEPS = [0.9, 1, 1.1, 1.2];
+const FONT_STORAGE_KEY = "fontStep";
+
+const loadFontStep = () => {
+  const saved = Number(localStorage.getItem(FONT_STORAGE_KEY));
+  return Number.isInteger(saved) && FONT_STEPS[saved] ? saved : 1;
+};
 
 const Layout = () => {
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
-  const [inData, setinData] = useState(0);
+  const [candidateId, setCandidateId] = useState(0);
+  const [fontStep, setFontStep] = useState(loadFontStep);
+  const [toast, setToast] = useState("");
+  const toastTimer = useRef(null);
 
-  const changeState = (childdata, value) => {
-    setIsOverlayOpen(childdata);
-    setinData(value);
-    console.log(childdata + value);
+  // 開關候選人介紹彈窗
+  const changeState = (open, id) => {
+    setIsOverlayOpen(open);
+    setCandidateId(id);
   };
-  //console.log(isOverlayOpen);
-  // onValueChange = { handleValueChange };
+
+  // 字體大小
+  const changeFont = (delta) => {
+    setFontStep((step) =>
+      Math.min(FONT_STEPS.length - 1, Math.max(0, step + delta))
+    );
+  };
+  useEffect(() => {
+    localStorage.setItem(FONT_STORAGE_KEY, String(fontStep));
+  }, [fontStep]);
+
+  // 畫面下方的提示訊息（例如「已複製網址」）
+  const showToast = (message) => {
+    if (!message) return;
+    setToast(message);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), 2500);
+  };
+  const handleShareResult = (result) => showToast(SHARE_MESSAGES[result]);
+
+  const fontControls = {
+    fontScale: FONT_STEPS[fontStep],
+    onFontSmaller: () => changeFont(-1),
+    onFontBigger: () => changeFont(1),
+    canSmaller: fontStep > 0,
+    canBigger: fontStep < FONT_STEPS.length - 1,
+  };
+
   return (
     <div>
       <Overlay
         isOpen={isOverlayOpen}
-        // onClose={() => setIsOverlayOpen(false)}
         overlayToLayout={changeState}
-        inData={inData}
+        inData={candidateId}
+        onShareResult={handleShareResult}
+        {...fontControls}
       />
-      <Header headerToLayout={changeState} />
-      <Outlet />
+      <Header
+        headerToLayout={changeState}
+        onShareResult={handleShareResult}
+        {...fontControls}
+      />
+      <main style={{ zoom: fontControls.fontScale }}>
+        <Outlet context={{ openOverlay: (id) => changeState(true, id) }} />
+      </main>
       <Footer />
+      <div className="toast" role="status" aria-live="polite">
+        {toast && <p>{toast}</p>}
+      </div>
     </div>
   );
 };

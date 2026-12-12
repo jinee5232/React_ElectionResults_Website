@@ -1,7 +1,7 @@
 body {
   background-color: rgba(255, 255, 255, 0.4);
   background-blend-mode: lighten;
-  background-image: url("../assets/background.png");
+  background-image: url("../assets/background.webp");
   background-size: cover;
   background-repeat: no-repeat;
   font-family: "Inter", Helvetica Neue, Helvetica, Arial, sans-serif;
@@ -24,4 +24,38 @@ Overlay {
     width: 100vw;
     height: auto;
   }
+}
+
+/* ↓提示訊息（例如「已複製網址」）↓ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  z-index: 50;
+  pointer-events: none;
+}
+.toast > p {
+  margin: 0;
+  padding: 10px 20px;
+  border-radius: 20px;
+  background-color: rgba(54, 48, 98, 0.9);
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* ↓鍵盤操作時看得到焦點在哪↓ */
+[role="button"]:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #f7d518;
+  outline-offset: 2px;
+}
+
+/* ↓不能再放大 / 縮小時的按鈕↓ */
+[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
