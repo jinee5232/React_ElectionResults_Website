@@ -79,6 +79,16 @@ const Header = ({
           開票地圖
         </NavLink>
       </li>
+      <li>
+        <NavLink
+          to="mappage2"
+          className={({ isActive }) => (isActive ? "current" : undefined)}
+          onClick={() => setSidebar(false)}
+        >
+          <img src={Livephoto} alt="" />
+          開票地圖2
+        </NavLink>
+      </li>
       {CANDIDATES.map((c) => (
         <li key={c.id}>
           <a
@@ -183,6 +193,16 @@ const Header = ({
         >
                     <img src={Livephoto} alt="" />
                     開票地圖
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="mappage2"
+                    className={({ isActive }) => (isActive ? "current" : undefined)}
+                    onClick={() => setSidebar(false)}
+                  >
+                    <img src={Livephoto} alt="" />
+                    開票地圖2
                   </NavLink>
                 </li>
                 {CANDIDATES.map((c) => (

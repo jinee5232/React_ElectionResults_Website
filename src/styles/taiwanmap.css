@@ -1,0 +1,170 @@
+/* 自製開票地圖（開票地圖2） */
+.twMap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+}
+.twMap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.twMapZoom {
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.twCounty,
+.twTown {
+  stroke: #fff;
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: fill 0.3s;
+}
+.twCounty:hover,
+.twTown:hover {
+  stroke: var(--color-navy);
+  stroke-width: 2;
+  paint-order: stroke;
+}
+.twCounty:focus,
+.twTown:focus {
+  outline: none;
+}
+.twCounty:focus-visible {
+  stroke: var(--color-yellow);
+  stroke-width: 3;
+}
+.twCounty.isDim {
+  fill: #e6e3ef;
+}
+.twTown {
+  cursor: default;
+}
+.twBorder {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+/* 離島小框 */
+.twInset {
+  fill: none;
+  stroke: #b7aed0;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* 回全台按鈕 */
+.twReset {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  border: 2px solid var(--color-navy);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--color-navy);
+  background-color: #fff;
+  color: var(--color-navy);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  animation: twFadeIn 0.3s ease-out;
+}
+.twReset:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-navy);
+}
+.twReset:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+/* 圖例 */
+.twLegend {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 132px;
+  color: var(--color-navy);
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.twLegend p {
+  margin: 0 0 4px;
+  letter-spacing: 1px;
+}
+.twLegendBar {
+  height: 10px;
+  border: 1.5px solid var(--color-navy);
+  border-radius: 5px;
+}
+.twLegendScale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 滑鼠提示 */
+.twTip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 96px;
+  padding: 8px 12px;
+  border: 2px solid var(--color-navy);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--color-navy);
+  background-color: #fff;
+  color: var(--color-navy);
+  font-size: 14px;
+  white-space: nowrap;
+  transform: translate(14px, -50%);
+  pointer-events: none;
+}
+.twTip.isFlip {
+  transform: translate(calc(-100% - 14px), -50%);
+}
+.twTip strong {
+  font-size: 16px;
+}
+.twTip span {
+  font-weight: 700;
+}
+.twTip small {
+  color: var(--color-purple);
+  font-size: 12px;
+}
+
+@keyframes twFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 64em) {
+  .twReset {
+    top: 10px;
+    left: 10px;
+    font-size: 14px;
+  }
+  .twLegend {
+    right: 10px;
+    bottom: 8px;
+    width: 110px;
+    font-size: 12px;
+  }
+}
