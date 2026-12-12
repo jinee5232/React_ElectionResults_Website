@@ -170,7 +170,7 @@ const Votelist = ({ county, handleSelectedArea }) => {
               onChange={(e) => handlecountry(e)}
               value={selectedArea}
             >
-              <option value="">請選擇</option>
+              <option value="">全台灣</option>
               {CITY_LIST.map((getcity, index) => (
                 <option value={getcity.CityName} key={index}>
                   {getcity.CityName}
@@ -186,8 +186,9 @@ const Votelist = ({ county, handleSelectedArea }) => {
               aria-label="選擇鄉鎮市區"
               onChange={(e) => handletown(e)}
               value={selectedTown}
+              disabled={!findCity(selectedArea)}
             >
-              <option value="">請選擇</option>
+              <option value="">{selectedArea ? "全部鄉鎮市區" : "先選縣市"}</option>
               {townname.map((getTown, index) => (
                 <option
                   value={getTown.area}

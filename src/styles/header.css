@@ -195,12 +195,20 @@ header .wrap {
 }
 .menu a {
   position: relative;
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: 10px 0px;
   margin: 0px 8px;
   color: var(--color-navy);
   font-size: 28px;
   font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.menu a img {
+  flex: none;
+  display: block;
 }
 .menu a.current,
 .menu a:hover {

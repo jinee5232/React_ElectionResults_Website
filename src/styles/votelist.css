@@ -1,82 +1,60 @@
 * {
   font-family: Arial, Helvetica, sans-serif;
 }
+/* ↓縣市 / 鄉鎮下拉選單↓ */
 .select-area {
-  width: 45%;
-  height: 30px;
   position: relative;
-  display: block;
-  margin: 0 auto;
-  color: #cccccc;
-  text-align: left;
-  user-select: none;
-  -webkit-touch-callout: none;
-
+  flex: 1 1 0;
+  min-width: 0;
+}
+.select-area + .select-area {
+  margin-left: 12px;
+}
+.area-town {
+  width: 100%;
+  height: 50px;
+  box-sizing: border-box;
+  padding: 0 44px 0 16px;
+  border: 2px solid var(--color-navy);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--color-navy);
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23363062%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E")
+    right 14px center / 18px no-repeat;
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+.area-town:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-navy);
+}
+.area-town:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+.area-town:disabled {
+  border-color: #c9c4d8;
+  background-color: #f4f2f9;
+  opacity: 1;
+  box-shadow: none;
+  color: #a39fb5;
+  cursor: not-allowed;
+}
+.area-town option {
+  color: var(--color-text);
+  font-weight: 500;
+}
+@media (max-width: 64em) {
   .area-town {
-    position: relative;
-    width: 100%;
-    display: block;
-    background-color: #ffffff;
-    z-index: 1;
-    padding: 1em;
-    border-radius: 10px;
-    cursor: pointer;
+    height: 44px;
     font-size: 16px;
-    /* 移除箭頭 */
-    appearance: none;
-    -moz-appearance: none;
-    -webkit-appearance: none;
-    background: url("/icon/arrow01.png") 90% / 15% no-repeat #fff;
-
-    &:hover {
-      background: darken(#64809c, 2%);
-    }
-
-    &:after {
-      position: absolute;
-      right: 1em;
-      top: 50%;
-      /* transform: translateY(-50%); */
-      font-family: "FontAwesome";
-      content: "\f078";
-      z-index: 10;
-    }
-
-    .city-option {
-      color: brown;
-    }
-  }
-
-  &.is-open {
-    .placeholder:after {
-      content: "\f077";
-    }
-    ul {
-      display: block;
-    }
-  }
-
-  &.select--white {
-    .placeholder {
-      background: #fff;
-      color: #999;
-      &:hover {
-        background: darken(#fff, 2%);
-      }
-    }
-  }
-
-  option {
-    display: block;
-    text-align: left;
-    padding: 0.8em 1em 0.8em 1em;
-    color: #999;
-    cursor: pointer;
-
-    &:hover {
-      background: #4ebbf0;
-      color: #fff;
-    }
   }
 }
 
@@ -446,13 +424,22 @@
   font-weight: 700;
 }
 .listSort select {
-  padding: 4px 8px;
-  border: 1px solid var(--color-purple);
+  padding: 4px 28px 4px 10px;
+  border: 2px solid var(--color-navy);
   border-radius: 8px;
-  background-color: #fff;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23363062%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E")
+    right 8px center / 12px no-repeat;
   color: var(--color-text);
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.listSort select:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
 }
 
 /* ↓每一列：名稱 + 總票數、百分比↓ */
