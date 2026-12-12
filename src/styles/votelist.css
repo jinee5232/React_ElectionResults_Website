@@ -509,3 +509,18 @@
 #cScroll:hover .scrollThumb {
   background-color: var(--color-red);
 }
+.scrollThumb {
+  cursor: grab;
+  touch-action: none;
+}
+/* 滑塊很細，加大可以抓的範圍 */
+.scrollThumb::before {
+  content: "";
+  position: absolute;
+  inset: -4px -14px;
+}
+.scrollThumb.isDragging {
+  cursor: grabbing;
+  background-color: var(--color-red);
+  transition: background-color 0.15s;
+}

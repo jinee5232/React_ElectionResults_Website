@@ -123,6 +123,35 @@ const Votelist = ({ county, handleSelectedArea }) => {
     el.scrollBy({ top: direction * el.clientHeight * 0.8, behavior: "smooth" });
   };
 
+  // 拖曳捲軸滑塊
+  const dragRef = useRef(null);
+  const [dragging, setDragging] = useState(false);
+  const startDrag = (e) => {
+    const el = listRef.current;
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const track = e.currentTarget.parentElement.clientHeight - 10;
+    dragRef.current = {
+      startY: e.clientY,
+      startTop: el.scrollTop,
+      free: track * (1 - thumbSize / 100),
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDragging(true);
+  };
+  const onDrag = (e) => {
+    const d = dragRef.current;
+    const el = listRef.current;
+    if (!d || !el || d.free <= 0) return;
+    const max = el.scrollHeight - el.clientHeight;
+    el.scrollTop = d.startTop + ((e.clientY - d.startY) / d.free) * max;
+  };
+  const endDrag = () => {
+    dragRef.current = null;
+    setDragging(false);
+  };
+
   // 換地區或排序時回到列表最上面
   useEffect(() => {
     if (listRef.current) listRef.current.scrollTop = 0;
@@ -296,7 +325,12 @@ const Votelist = ({ county, handleSelectedArea }) => {
         {/* 捲軸：跟著列表位置移動，點上半 / 下半可以翻頁 */}
         <div id="cScroll" onClick={pageScroll} aria-hidden="true">
           <div
-            className="scrollThumb"
+            className={dragging ? "scrollThumb isDragging" : "scrollThumb"}
+            onPointerDown={startDrag}
+            onPointerMove={onDrag}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            onClick={(e) => e.stopPropagation()}
             style={{
               height: `calc((100% - 10px) * ${thumbSize / 100})`,
               top: `calc(5px + (100% - 10px) * ${(scroll.ratio * (100 - thumbSize)) / 100})`,
