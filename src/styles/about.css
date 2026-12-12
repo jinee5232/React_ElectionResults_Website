@@ -91,26 +91,6 @@
   outline-offset: 2px;
 }
 
-/* 頁首的「關於」按鈕（和字體、分享鈕同一組） */
-.aboutIcon {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 2.5px solid var(--color-purple);
-  border-radius: 50%;
-  color: var(--color-purple);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 16px;
-  font-style: italic;
-  font-weight: 700;
-  line-height: 1;
-}
-.btn-about:hover .aboutIcon {
-  border-color: #d8b9c3;
-  color: #d8b9c3;
-}
-
 @keyframes aboutFade {
   from {
     opacity: 0;

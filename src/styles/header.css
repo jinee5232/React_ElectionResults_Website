@@ -1,13 +1,9 @@
-.menuOpenBtn:after,
-.menuOpenBtn:before,
-.menuOpenBtn span,
-.menu a:before,
-.slideMenu a:before,
-.slideMenuBox,
-body a,
-footer .goTop svg,
-header,
-header .wrap {
+/*
+ * 頁首：白底＋墨色粗底線，和地圖頁、「關於」卡片同一套「墨框＋位移陰影」的樣子。
+ * 只有目前所在頁面用黃色貼紙標示，其他元素保持安靜。
+ */
+body a {
+  text-decoration: none;
   transition: all 0.5s ease-out;
 }
 
@@ -16,62 +12,46 @@ header .wrap {
     padding-top: 60px;
   }
 }
-.wrap {
-  max-width: 68.75em;
-  margin-left: auto;
-  margin-right: auto;
-}
-@media (max-width: 68.75em) {
-  .wrap {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-}
-body a {
-  text-decoration: none;
-}
+
 header {
   position: relative;
   top: 0;
   left: 0;
   width: 100%;
   height: 10vh;
-  box-shadow: 0 0px 10px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+  border-bottom: 2px solid var(--color-ink);
+  background-color: #fff;
 }
-/*
- * 半透明白底：手機捲動時內容不會和 Logo、選單疊在一起。
- * 模糊效果放在 ::before，不直接加在 header 上，
- * 否則 header 裡 position: fixed 的元素（分享列、選單遮罩）會被侷限在 header 內。
- */
-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+header.isTop {
+  z-index: 11; /* 讓選單疊在背景遮罩上面 */
 }
-.sideMenu a.current {
-  color: var(--color-red);
+header li {
+  box-sizing: border-box;
+  padding: 0;
+  list-style-type: none;
 }
-header.isTop .wrap {
-  height: 80px;
-}
-@media (max-width: 64em) {
-  header.isTop .wrap {
-    height: 60px;
-  }
+
+.wrap {
+  max-width: 111.25em;
+  margin-left: auto;
+  margin-right: auto;
 }
 header .wrap {
+  position: relative;
+  z-index: 10; /* 手機選單的遮罩不要蓋到頁首本身（關閉鈕要清楚） */
   display: flex;
-  justify-content: center;
+  background-color: #fff;
   align-items: center;
-  /* max-width: 111.25em; */
-  height: 80px;
+  gap: 24px;
+  box-sizing: border-box;
+  height: 100%;
+  padding-left: 32px;
+  padding-right: 32px;
 }
-@media (max-width: 111.25em) {
+@media (max-width: 75em) {
   header .wrap {
+    gap: 16px;
     padding-left: 20px;
     padding-right: 20px;
   }
@@ -80,82 +60,39 @@ header nav {
   flex-grow: 1;
 }
 
-@media (max-width: 64em) {
-  header .socialList {
-    display: none;
-  }
-}
-@media (min-width: 75.0625em) {
-  header .socialList > li + li {
-    margin-left: 0.9375em;
-  }
-}
-@media (max-width: 75em) {
-  header .socialList > li + li {
-    margin-left: 0.125em;
-  }
-}
-
+/* Logo */
 #logo_img {
   width: 278px;
   height: 80px;
   background-image: url("/icon/Logo/LOGO2.png");
   background-repeat: no-repeat;
-  background-size: cover;
+  background-position: left center;
+  background-size: contain;
 }
-
 .logo > a > #logo_img:hover {
   background-image: url("/icon/Logo/LOGO2_hover.png");
 }
-/* .logo img {
-  width: 200px;
-  opacity: 0;
-}
-.logo img {
-  transform: translate(0);
-  opacity: 1;
-}
-.logo img {
-  transition-delay: 0.3s;
-}
-.logo img {
-  width: 100%;
-  height: auto;
-} */
-@media (min-width: 25.0625em) {
-  .logo > a:after {
-    margin-left: 12px;
-    padding-bottom: 2px;
-    color: #939293;
-  }
-}
-.wrap {
-  max-width: 68.75em;
-  margin-left: auto;
-  margin-right: auto;
-}
-@media (max-width: 68.75em) {
-  .wrap {
-    padding-left: 20px;
-    padding-right: 20px;
+@media (max-width: 90em) {
+  #logo_img {
+    width: 222px;
+    height: 64px;
   }
 }
 @media (max-width: 64em) {
-  header.isTop .wrap {
-    height: 60px;
+  #logo_img {
+    width: 188px;
+    height: 54px;
   }
 }
-header .wrap {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  max-width: 111.25em;
-  height: 80px;
-}
 
+/* ===== 主選單 ===== */
 .menu {
   display: flex;
   justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
 }
 @media (max-width: 64em) {
   .menu {
@@ -165,159 +102,256 @@ header .wrap {
 .menu > li {
   position: relative;
 }
-.menu > li + li {
-  padding-left: 50px;
-}
-@media (max-width: 82.5em) {
-  .menu > li + li {
-    padding-left: 20px;
-  }
-}
-
-/* 斜線 */
-/* .menu > li + li:before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 25px;
-  z-index: 1;
-  width: 1px;
-  height: 14px;
-  margin-top: -6px;
-  background-color: #9fa0a0;
-  transform: rotate(30deg);
-} */
-
-@media (max-width: 82.5em) {
-  .menu > li + li:before {
-    left: 10px;
-  }
-}
 .menu a {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 0px;
-  margin: 0px 8px;
-  color: var(--color-navy);
-  font-size: 28px;
-  font-weight: 600;
+  gap: 8px;
+  padding: 7px 18px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  color: var(--color-ink);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, transform 0.15s,
+    box-shadow 0.15s;
 }
-/* 選單有 5 項，中等寬度時字小一點才不會換行 */
-@media (max-width: 90em) {
-  .menu a {
-    font-size: 22px;
-  }
-  header li img {
-    width: 24px;
-    height: 24px;
-  }
+.menu a img {
+  flex: none;
+  display: block;
+  width: 26px;
+  height: 26px;
 }
+.menu a:hover {
+  background-color: #f1eff8;
+}
+
+/* 目前所在頁面：黃色貼紙 */
+.menu a.current {
+  border-color: var(--color-ink);
+  background-color: var(--color-yellow);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+.menu a.current:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
 /* 候選人（開彈窗）和「開票地圖」（換頁）分開：中間一條分隔線、名字前有政黨色點 */
-.menu > li.menuPage + li.menuCandidate {
-  margin-left: 22px;
-  padding-left: 42px;
+.menu > li.menuPage {
+  margin-right: 14px;
 }
-.menu > li.menuPage + li.menuCandidate::after {
+.menu > li.menuPage + li.menuCandidate {
+  padding-left: 16px;
+}
+.menu > li.menuPage + li.menuCandidate::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 0;
   width: 2px;
-  height: 30px;
+  height: 26px;
   border-radius: 1px;
-  background-color: rgba(54, 48, 98, 0.2);
+  background-color: rgba(26, 19, 79, 0.18);
   transform: translateY(-50%);
-}
-@media (max-width: 82.5em) {
-  .menu > li.menuPage + li.menuCandidate {
-    margin-left: 14px;
-    padding-left: 22px;
-  }
 }
 .menuDot {
   flex: none;
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background-color: var(--party);
 }
 .menu .menuCandidate a:hover {
   color: var(--party);
+  background-color: color-mix(in srgb, var(--party) 9%, #fff);
 }
-.menu .menuCandidate a:before {
-  background-color: var(--party);
+
+@media (max-width: 90em) {
+  .menu a {
+    padding: 6px 14px;
+    font-size: 19px;
+    letter-spacing: 0.05em;
+  }
+  .menu a img {
+    width: 22px;
+    height: 22px;
+  }
 }
-.menu a img {
-  flex: none;
-  display: block;
+@media (max-width: 75em) {
+  .menu {
+    gap: 2px;
+  }
+  .menu a {
+    padding: 6px 10px;
+    font-size: 17px;
+    letter-spacing: 0.02em;
+  }
+  .menu > li.menuPage {
+    margin-right: 8px;
+  }
+  .menu > li.menuPage + li.menuCandidate {
+    padding-left: 10px;
+  }
 }
-.menu a.current,
-.menu a:hover {
-  /* color: var(--color-purple); */
-  color: var(--color-red);
-}
-.menu a.current:before,
-.menu a:hover:before {
-  right: auto;
-  left: 0;
-  width: 100%;
-}
-.menu a:before {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  width: 0;
-  height: 5px;
-  background-color: #e9545d;
-}
+
+/* ===== 右側工具：字體大小、分享、關於 ===== */
 .socialList {
   display: flex;
   align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
 }
-.socialList a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  color: #b3b3b3;
-  background-color: #fff;
+@media (max-width: 64em) {
+  header .socialList {
+    display: none;
+  }
 }
 
-.menuOpenBtn {
-  position: relative;
+/* 字體大小：一顆膠囊分成「小｜大」兩半 */
+.fontSeg {
+  display: inline-flex;
+  box-sizing: border-box;
+  height: 40px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: #fff;
+}
+.fontSeg a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  color: var(--color-ink);
+  font-weight: 800;
+  line-height: 1;
+  transition: background-color 0.15s, color 0.15s;
+}
+.fontSeg a + a {
+  border-left: 2px solid var(--color-ink);
+}
+.fontSeg a:hover {
+  background-color: #f1eff8;
+}
+.fontSeg a[aria-disabled="true"] {
+  color: #c3c0d3;
+  background-color: #fff;
+}
+.fontSegSmall {
+  font-size: 14px;
+}
+.fontSegBig {
+  font-size: 20px;
+}
+
+/* 分享、關於：同一款圓形按鈕 */
+.toolBtn {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
   width: 40px;
   height: 40px;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background-color: #fff;
+  color: var(--color-ink);
+  transition: background-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.toolBtn:hover,
+.toolBtn[aria-expanded="true"] {
+  background-color: var(--color-yellow);
+}
+.toolBtn:active {
+  transform: translate(1px, 1px);
+}
+.shareIcon {
+  width: 20px;
+  height: 20px;
+  fill: var(--color-ink);
+}
+.aboutIcon {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 分享選單：從分享鈕正下方展開 */
+.shareWrap {
+  position: relative;
+}
+.shareMenu {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: -8px;
+  z-index: 20;
+  box-sizing: border-box;
+  padding: 10px 12px 12px;
+  border: 2px solid var(--color-ink);
+  border-radius: 14px;
+  background-color: #fff;
+  box-shadow: 4px 4px 0 var(--color-ink);
+  animation: shareIn 0.16s ease-out;
+}
+.shareMenuTitle {
+  margin: 0 0 8px 4px;
+  color: var(--color-navy);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+}
+.shareMenu ul {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+.shareMenu a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  transition: background-color 0.15s;
+}
+.shareMenu a:hover {
+  background-color: #f1eff8;
+}
+.shareMenu img {
+  width: 26px;
+  height: 26px;
+}
+@keyframes shareIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ===== 手機版漢堡選單 ===== */
+.menuOpenBtn {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
   padding: 0;
   border: none;
   cursor: pointer;
   background-color: transparent;
 }
 @media (min-width: 64.0625em) {
-  .menuOpenBtn {
-    display: none;
-  }
+  .menuOpenBtn,
   .hameSidebar,
   .sidebarBackdrop {
     display: none;
   }
-}
-.menuOpenBtn.open span {
-  width: 0;
-}
-.menuOpenBtn.open:before {
-  transform: rotate(-45deg);
-}
-.menuOpenBtn.open:after {
-  transform: rotate(45deg);
 }
 .menuOpenBtn:after,
 .menuOpenBtn:before,
@@ -327,10 +361,12 @@ header .wrap {
   left: 50%;
   z-index: 1;
   width: 24px;
-  height: 2px;
+  height: 2.5px;
   margin-left: -12px;
-  margin-top: 0.5px;
-  background-color: #4974ae;
+  margin-top: -1px;
+  border-radius: 2px;
+  background-color: var(--color-ink);
+  transition: transform 0.25s ease-out, width 0.25s ease-out;
 }
 .menuOpenBtn:after,
 .menuOpenBtn:before {
@@ -342,148 +378,26 @@ header .wrap {
 .menuOpenBtn:after {
   transform: translateY(8px);
 }
-
-
-/* 主訴求 */
-header .demand {
-  margin: 20px auto;
-  font-size: 32px;
-  display: flex;
-  flex-direction: column;
+.menuOpenBtn.open span {
+  width: 0;
+}
+.menuOpenBtn.open:before {
+  transform: rotate(-45deg);
+}
+.menuOpenBtn.open:after {
+  transform: rotate(45deg);
 }
 
-header h2 {
-  margin: 100px auto 30px auto;
-  font-size: 48px;
-  font-weight: bold;
-}
-
-header p {
-  margin: 5px auto;
-  font-size: 32px;
-}
-
-header li {
-  box-sizing: border-box;
-  padding: 20px 0;
-  list-style-type: none;
-}
-
-header li img {
-  width: 30px;
-  height: 30px;
-}
-
-.timeline-box {
-  width: 650px;
-  height: 450px;
-}
-
-.intro {
-  width: 600px;
-  height: 500px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.timeline li:nth-child(odd) {
-  float: left;
-  padding-right: 100px;
-}
-
-.timeline li:nth-child(even) {
-  float: right;
-  /* padding-left: 10px; */
-  padding-left: 100px;
-}
-
-.timeline li::after {
-  content: "";
-  position: relative;
-  width: 2px;
-  height: 100%;
-  background-color: #404040;
-}
-/* .timeline li:nth-child(odd) {
-  padding-right: 100px;
-} */
-
-/* share */
-.share {
-  position: fixed;
-  right: -15%;
-  /*  right: 2%; */
-  top: 80px;
-  z-index: 20;
-  width: 230px;
-  height: 60px;
-  padding: 0 20px;
-  border-radius: 23px;
-  box-shadow: #333333 1px;
-  background-color: #fff;
-  opacity: 0;
-  /* 收起時雖然透明，但仍會擋住下面的按鈕 → 收起時不接收點擊 */
-  pointer-events: none;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  box-shadow: -2px 5px 6px -1px #313131;
-}
-.shareIcon {
-  width: 30px;
-  height: 30px;
-  fill: var(--color-purple);
-  .sharefill:hover {
-    fill: #d8b9c3;
-  }
-}
-.bigIcon,
-.smallIcon {
-  .OUO-1:hover {
-    fill: var(--color-purple);
-  }
-}
-
-.share_animation {
-  pointer-events: auto;
-  animation-name: share-animation;
-  animation-duration: 1s;
-  animation-fill-mode: forwards;
-  /* display: flex;
-  justify-content: space-around;
-  align-items: center; */
-}
-@keyframes share-animation {
-  from {
-    right: -15%;
-  }
-  to {
-    right: 2%;
-    opacity: 1;
-    z-index: 20;
-  }
-}
-
-.share-animation-back {
-  animation-name: share-animation002;
-  animation-duration: 1s;
-  animation-fill-mode: forwards;
-}
-/* ↓手機版漢堡選單↓ */
-header.isTop {
-  z-index: 11; /* 讓選單疊在背景遮罩上面 */
-}
 .sidebarBackdrop {
   position: fixed;
   inset: 0;
   z-index: 9;
-  background-color: rgba(54, 48, 98, 0.45);
+  background-color: rgba(26, 19, 79, 0.45);
   animation: fadeIn 0.2s ease-out;
 }
 .hameSidebar {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 2px);
   right: 0;
   z-index: 10;
   box-sizing: border-box;
@@ -491,9 +405,8 @@ header.isTop {
   height: calc(100vh - 100%);
   overflow-y: auto;
   padding: 8px 24px 24px;
+  border-left: 2px solid var(--color-ink);
   background-color: #fff;
-  border-top-left-radius: 24px;
-  box-shadow: -6px 0 20px rgba(54, 48, 98, 0.25);
   animation: slideIn 0.25s ease-out;
 }
 .sideMenu {
@@ -502,16 +415,15 @@ header.isTop {
   list-style: none;
 }
 header .sideMenu li {
-  padding: 0;
-  border-bottom: 1px dashed #d8d3e6;
+  border-bottom: 1px solid #e3e0ee;
 }
 .sideMenu a {
   display: flex;
   align-items: center;
   gap: 12px;
   min-height: 56px;
-  color: var(--color-navy);
-  font-size: 22px;
+  color: var(--color-ink);
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: 2px;
   cursor: pointer;
@@ -519,6 +431,12 @@ header .sideMenu li {
 .sideMenu a:hover,
 .sideMenu a:active {
   color: var(--color-red);
+}
+.sideMenu a.current {
+  color: var(--color-ink);
+  background: linear-gradient(transparent 62%, var(--color-yellow) 62%) no-repeat;
+  background-size: 7.2em 100%;
+  background-position: 0 0;
 }
 header .sideMenu img {
   width: 26px;
@@ -546,58 +464,47 @@ header .sideMenu img {
 }
 .sideToolsLabel {
   margin-right: auto;
-  color: var(--color-navy);
+  color: var(--color-ink);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 1px;
 }
-.sideToolBtn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 44px;
+.sideTools .fontSeg {
   height: 44px;
-  border-radius: 50%;
-  background-color: #f3f0f8;
-  cursor: pointer;
 }
-.sideToolBtn svg {
-  width: 36px;
-  height: 36px;
+.sideTools .fontSeg a {
+  width: 48px;
 }
-.sideShare {
+.sideShare,
+.sideAbout {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
-  margin-top: 16px;
+  box-sizing: border-box;
   min-height: 48px;
-  border-radius: 24px;
-  background-color: var(--color-navy);
-  color: #fff;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 2px;
   cursor: pointer;
 }
+.sideShare {
+  margin-top: 20px;
+  background-color: var(--color-ink);
+  color: #fff;
+}
 .sideAbout {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 44px;
   margin-top: 10px;
-  border: 1.5px solid var(--color-navy);
-  border-radius: 999px;
-  color: var(--color-navy);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  color: var(--color-ink);
 }
 .sideShare .shareIcon {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   fill: #fff;
 }
+
 @keyframes slideIn {
   from {
     transform: translateX(100%);
@@ -616,19 +523,8 @@ header .sideMenu img {
 }
 @media (prefers-reduced-motion: reduce) {
   .hameSidebar,
-  .sidebarBackdrop {
+  .sidebarBackdrop,
+  .shareMenu {
     animation: none;
-  }
-}
-
-@keyframes share-animation002 {
-  from {
-    right: 2%;
-    opacity: 1;
-    z-index: 20;
-  }
-  to {
-    right: -15%;
-    opacity: 0;
   }
 }
