@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/header.css";
 import Bigicon from "../assets/Svg/font_big.svg?react";
@@ -12,7 +12,7 @@ import Line from "/icon/LINE.png";
 import Plurk from "/icon/Plurk.png";
 import { CANDIDATES } from "../data/candidates.js";
 import { clickable } from "../utils/a11y.js";
-import { shareTo } from "../utils/share.js";
+import { shareOrCopy, shareTo } from "../utils/share.js";
 
 const SOCIAL_ICONS = [
   { src: Facebook, platform: "facebook", label: "分享到 Facebook" },
@@ -50,6 +50,16 @@ const Header = ({
     setsharebtn(true);
     onShareResult?.(await shareTo(platform));
   };
+
+  // 漢堡選單打開時，按 Esc 關閉
+  useEffect(() => {
+    if (!sidebaropen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSidebar(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [sidebaropen]);
 
   const openCandidate = (id) => {
     setSidebar(false);
@@ -124,7 +134,8 @@ const Header = ({
           </ul>
           <button
             type="button"
-            className="menuOpenBtn"
+            className={`menuOpenBtn ${sidebaropen ? "open" : ""}`}
+            aria-controls="mobile-menu"
             onClick={() => setSidebar(!sidebaropen)}
             aria-label={sidebaropen ? "關閉選單" : "開啟選單"}
             aria-expanded={sidebaropen}
@@ -153,9 +164,60 @@ const Header = ({
           ))}
         </div>
         {sidebaropen && (
-          <div className="hameSidebar">
-            <ul className="menu">{menuItems}</ul>
-          </div>
+          <>
+            <div
+              className="sidebarBackdrop"
+              onClick={() => setSidebar(false)}
+            ></div>
+            <div className="hameSidebar" id="mobile-menu">
+              <ul className="sideMenu">
+                <li>
+                  <Link to="mappage" onClick={() => setSidebar(false)}>
+                    <img src={Livephoto} alt="" />
+                    開票地圖
+                  </Link>
+                </li>
+                {CANDIDATES.map((c) => (
+                  <li key={c.id}>
+                    <a {...clickable(() => openCandidate(c.id))}>
+                      <span
+                        className="sideDot"
+                        style={{ backgroundColor: c.color }}
+                      ></span>
+                      {c.nickname}
+                      <small>{c.name}</small>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="sideTools">
+                <span className="sideToolsLabel">字體大小</span>
+                <a
+                  className="sideToolBtn"
+                  {...clickable(onFontSmaller)}
+                  aria-label="縮小字體"
+                  aria-disabled={!canSmaller}
+                >
+                  <Smallicon />
+                </a>
+                <a
+                  className="sideToolBtn"
+                  {...clickable(onFontBigger)}
+                  aria-label="放大字體"
+                  aria-disabled={!canBigger}
+                >
+                  <Bigicon />
+                </a>
+              </div>
+              <a
+                className="sideShare"
+                {...clickable(async () => onShareResult?.(await shareOrCopy()))}
+              >
+                <Shareicon className="shareIcon" />
+                分享這個網站
+              </a>
+            </div>
+          </>
         )}
       </header>
     </div>

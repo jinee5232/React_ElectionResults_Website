@@ -16,11 +16,10 @@ import { clickable } from "../utils/a11y.js";
 // 每幾秒自動更新一次
 const REFRESH_SECONDS = 5 * 60;
 
-// 例：2026年12月12日 15時04分09秒（取代原本的 moment）
+// 例：15:04:09
 const pad = (n) => String(n).padStart(2, "0");
 const formatTime = (d) =>
-  `${d.getFullYear()}年${pad(d.getMonth() + 1)}月${pad(d.getDate())}日 ` +
-  `${pad(d.getHours())}時${pad(d.getMinutes())}分${pad(d.getSeconds())}秒`;
+  `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 
 /*
  * 更新時間 + 倒數。每秒更新只重新渲染這個小元件，不會牽動整個列表。
@@ -42,8 +41,15 @@ const RefreshStatus = ({ onExpire }) => {
   const left = Math.max(0, remaining);
   return (
     <p id="refresh-time">
-      上次更新時間：{updatedAt} <br />
-      倒數下次更新時間：{pad(Math.floor(left / 60))}分{pad(left % 60)}秒
+      <span>
+        上次更新 <time>{updatedAt}</time>
+      </span>
+      <span>
+        下次更新倒數{" "}
+        <time>
+          {pad(Math.floor(left / 60))}:{pad(left % 60)}
+        </time>
+      </span>
     </p>
   );
 };

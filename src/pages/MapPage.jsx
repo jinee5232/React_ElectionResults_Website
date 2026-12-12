@@ -113,7 +113,7 @@ const MapPage = () => {
 
               {/* ↓開票狀態↓ */}
               <div id="voteStatus">
-                <p>已開票</p>
+                <p>最終結果</p>
               </div>
               {/* ↓政黨顏色小科普（點擊切換地圖）↓ */}
               <div id="partyColor">

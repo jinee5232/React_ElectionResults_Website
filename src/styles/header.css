@@ -234,7 +234,8 @@ header .wrap {
   .menuOpenBtn {
     display: none;
   }
-  .hameSidebar {
+  .hameSidebar,
+  .sidebarBackdrop {
     display: none;
   }
 }
@@ -351,6 +352,8 @@ header li img {
   box-shadow: #333333 1px;
   background-color: #fff;
   opacity: 0;
+  /* 收起時雖然透明，但仍會擋住下面的按鈕 → 收起時不接收點擊 */
+  pointer-events: none;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -372,6 +375,7 @@ header li img {
 }
 
 .share_animation {
+  pointer-events: auto;
   animation-name: share-animation;
   animation-duration: 1s;
   animation-fill-mode: forwards;
@@ -395,37 +399,141 @@ header li img {
   animation-duration: 1s;
   animation-fill-mode: forwards;
 }
+/* ↓手機版漢堡選單↓ */
+header.isTop {
+  z-index: 11; /* 讓選單疊在背景遮罩上面 */
+}
+.sidebarBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background-color: rgba(54, 48, 98, 0.45);
+  animation: fadeIn 0.2s ease-out;
+}
 .hameSidebar {
   position: absolute;
   top: 100%;
   right: 0;
-  width: 300px;
-  height: calc(100vh - 100%);
-  background-color: #fcfcfc;
-  text-align: center;
   z-index: 10;
-  animation: rightIn 0.3s forwards;
-  .menu {
-    display: flex;
-    flex-direction: column;
-    list-style-type: none;
-    li {
-      line-height: 50px;
-      display: block;
-
-      font-size: 32px;
-      margin-right: 2rem;
-      color: #202020;
-      &:hover {
-        color: #f7d518;
-      }
-      a {
-        color: #ff6969;
-        &:hover {
-          color: #f7d518;
-        }
-      }
-    }
+  box-sizing: border-box;
+  width: min(80vw, 320px);
+  height: calc(100vh - 100%);
+  overflow-y: auto;
+  padding: 8px 24px 24px;
+  background-color: #fff;
+  border-top-left-radius: 24px;
+  box-shadow: -6px 0 20px rgba(54, 48, 98, 0.25);
+  animation: slideIn 0.25s ease-out;
+}
+.sideMenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+header .sideMenu li {
+  padding: 0;
+  border-bottom: 1px dashed #d8d3e6;
+}
+.sideMenu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  color: #363062;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+.sideMenu a:hover,
+.sideMenu a:active {
+  color: #b70404;
+}
+header .sideMenu img {
+  width: 26px;
+  height: 26px;
+}
+.sideMenu small {
+  margin-left: auto;
+  color: #827397;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.sideDot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0 6px;
+  border-radius: 50%;
+}
+.sideTools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.sideToolsLabel {
+  margin-right: auto;
+  color: #363062;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.sideToolBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #f3f0f8;
+  cursor: pointer;
+}
+.sideToolBtn svg {
+  width: 36px;
+  height: 36px;
+}
+.sideShare {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  min-height: 48px;
+  border-radius: 24px;
+  background-color: #363062;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+.sideShare .shareIcon {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hameSidebar,
+  .sidebarBackdrop {
+    animation: none;
   }
 }
 

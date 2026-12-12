@@ -129,6 +129,12 @@
   letter-spacing: 2.4px;
   margin: 0;
 }
+#refresh-time span {
+  display: block;
+}
+#refresh-time time {
+  font-variant-numeric: tabular-nums;
+}
 /* ↑更新頻率的字↑ */
 /* ↓那堆長條圖的底和框↓ */
 #sortList {
@@ -295,13 +301,54 @@
 
     justify-content: flex-start;
   }
+  #voteList {
+    flex-direction: column;
+  }
+  /* 手機版：右側按鈕改成列表上方的一排 */
   #voteListBtn {
+    order: -1;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  #voteListBtn .circleOF {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    background-image: none; /* 圖示由 <img> 顯示，避免畫兩次 */
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(54, 48, 98, 0.2);
+  }
+  #voteListBtn .circleOF img {
+    width: 26px;
+    height: 26px;
+  }
+  #cScroll {
     display: none;
   }
   #searchList {
     width: 100%;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     margin-right: 0;
+  }
+  #statusText {
+    width: 100%;
+    height: auto;
+  }
+  #statusText > p {
+    letter-spacing: 1px;
+  }
+  #voteList .infoPanel {
+    top: 56px;
+    right: 0;
+    bottom: auto;
+    width: auto;
+    max-width: 320px;
   }
 }
 
