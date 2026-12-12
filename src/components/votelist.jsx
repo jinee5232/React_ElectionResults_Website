@@ -298,8 +298,8 @@ const Votelist = ({ county, handleSelectedArea }) => {
           <div
             className="scrollThumb"
             style={{
-              height: `${thumbSize}%`,
-              top: `${scroll.ratio * (100 - thumbSize)}%`,
+              height: `calc((100% - 10px) * ${thumbSize / 100})`,
+              top: `calc(5px + (100% - 10px) * ${(scroll.ratio * (100 - thumbSize)) / 100})`,
             }}
           ></div>
         </div>

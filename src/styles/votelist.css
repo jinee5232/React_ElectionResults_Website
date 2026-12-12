@@ -166,10 +166,23 @@
 #cScroll {
   width: 50px;
   height: 250px;
-  border-radius: 45px;
   display: flex;
   margin-top: 107px;
-  background-color: #ffffff;
+}
+/* 軌道：細長白條，和下拉選單同樣的深藍框 + 錯位陰影 */
+#cScroll::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  border: 2px solid var(--color-navy);
+  border-radius: 9px;
+  background-color: #fff;
+  box-shadow: 3px 3px 0 var(--color-navy);
 }
 #cInfor {
   margin-top: 134px;
@@ -486,12 +499,13 @@
 }
 .scrollThumb {
   position: absolute;
-  left: 8px;
-  right: 8px;
-  border-radius: 20px;
-  background-color: #b7aed0;
-  transition: top 0.1s linear;
+  left: 50%;
+  width: 8px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background-color: var(--color-navy);
+  transition: top 0.1s linear, background-color 0.15s;
 }
 #cScroll:hover .scrollThumb {
-  background-color: var(--color-purple);
+  background-color: var(--color-red);
 }
