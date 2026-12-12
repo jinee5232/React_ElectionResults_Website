@@ -74,7 +74,12 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* ↓不能再放大 / 縮小時的按鈕↓ */
+/* ↓用 clickable() 做成按鈕的元素（沒有 href 的 a、div、img）也要顯示手指↓ */
+[role="button"] {
+  cursor: pointer;
+}
+
+/* ↓不能再放大 / 縮小時的按鈕（要放在上面那條之後才蓋得過）↓ */
 [aria-disabled="true"] {
   opacity: 0.4;
   cursor: not-allowed;
