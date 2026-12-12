@@ -170,10 +170,6 @@ const MapPage2 = () => {
         </div>
         <div className="m2HeadSide">
           <MapVersionSwitch />
-          <p className="m2Source">
-            <span>資料來源：政府資料開放平台</span>
-            <span>網站版權所有 ◎▼◎</span>
-          </p>
         </div>
       </div>
 

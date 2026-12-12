@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import Header from "./components/header.jsx";
-import Footer from "./components/footer.jsx";
 import Overlay from "./components/overlayWin.jsx";
 import { SHARE_MESSAGES } from "./utils/share.js";
 import "./styles/style.css";
@@ -15,11 +14,7 @@ const loadFontStep = () => {
   return Number.isInteger(saved) && FONT_STEPS[saved] ? saved : 1;
 };
 
-// 這些頁面自己在頁面裡標資料來源，不顯示共用頁尾
-const NO_FOOTER = ["/mappage"];
-
 const Layout = () => {
-  const { pathname } = useLocation();
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
   const [candidateId, setCandidateId] = useState(0);
   const [fontStep, setFontStep] = useState(loadFontStep);
@@ -82,7 +77,6 @@ const Layout = () => {
       >
         <Outlet context={{ openOverlay: (id) => changeState(true, id) }} />
       </main>
-      {!NO_FOOTER.includes(pathname) && <Footer />}
       <div className="toast" role="status" aria-live="polite">
         {toast && <p>{toast}</p>}
       </div>

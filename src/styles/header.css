@@ -545,6 +545,19 @@ header .sideMenu img {
   letter-spacing: 2px;
   cursor: pointer;
 }
+.sideAbout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  border: 1.5px solid var(--color-navy);
+  border-radius: 999px;
+  color: var(--color-navy);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
 .sideShare .shareIcon {
   width: 22px;
   height: 22px;

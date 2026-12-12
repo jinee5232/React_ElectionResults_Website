@@ -6,11 +6,11 @@
   gap: 8px;
   font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
-/* 舊版頁面：浮在左下角（頁尾上方） */
+/* 舊版頁面：浮在左下角 */
 .mapVer.isFloating {
   position: fixed;
   left: 24px;
-  bottom: 84px;
+  bottom: 24px;
   z-index: 8;
 }
 

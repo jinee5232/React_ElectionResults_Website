@@ -13,6 +13,7 @@ import Plurk from "/icon/Plurk.png";
 import { CANDIDATES } from "../data/candidates.js";
 import { clickable } from "../utils/a11y.js";
 import { shareOrCopy, shareTo } from "../utils/share.js";
+import AboutDialog from "./AboutDialog.jsx";
 
 const SOCIAL_ICONS = [
   { src: Facebook, platform: "facebook", label: "分享到 Facebook" },
@@ -33,6 +34,7 @@ const Header = ({
   const [sharebtn, setsharebtn] = useState(false);
   const [shareMove, setShareMove] = useState(false);
   const [sidebaropen, setSidebar] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   const isShareOpen = shareMove && !sharebtn;
 
@@ -135,6 +137,18 @@ const Header = ({
                 <Shareicon className="shareIcon" />
               </a>
             </li>
+            <li>
+              <a
+                className="btn-about"
+                {...clickable(() => setAboutOpen(true))}
+                aria-label="關於這個網站"
+                aria-haspopup="dialog"
+              >
+                <span className="aboutIcon" aria-hidden="true">
+                  i
+                </span>
+              </a>
+            </li>
           </ul>
           <button
             type="button"
@@ -224,9 +238,20 @@ const Header = ({
                 <Shareicon className="shareIcon" />
                 分享這個網站
               </a>
+              <a
+                className="sideAbout"
+                {...clickable(() => {
+                  setSidebar(false);
+                  setAboutOpen(true);
+                })}
+                aria-haspopup="dialog"
+              >
+                關於這個網站
+              </a>
             </div>
           </>
         )}
+        <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
       </header>
     </div>
   );

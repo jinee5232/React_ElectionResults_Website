@@ -37,23 +37,13 @@
   gap: 24px;
   margin-bottom: 16px;
 }
-/* 標題右側：版本切換 + 資料來源（取代共用頁尾） */
+/* 標題右側：版本切換 */
 .m2HeadSide {
   display: flex;
   flex: none;
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
-}
-.m2Head .m2Source span {
-  display: block;
-}
-.m2Head .m2Source {
-  margin: 0;
-  color: var(--m2-sub);
-  font-size: 12px;
-  line-height: 1.6;
-  text-align: right;
 }
 .m2Head h1 {
   margin: 0;
@@ -513,15 +503,6 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-  }
-  .m2Head .m2Source {
-    text-align: left;
-  }
-  .m2Head .m2Source span {
-    display: inline;
-  }
-  .m2Head .m2Source span + span {
-    margin-left: 1em;
   }
 }
 
