@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import "../styles/mapppage.css";
 import Votelist from "../components/votelist.jsx";
+import MapVersionSwitch from "../components/MapVersionSwitch.jsx";
 import { CANDIDATES } from "../data/candidates.js";
 import { clickable } from "../utils/a11y.js";
 import {
@@ -10,12 +11,17 @@ import {
   NATIONAL_TURNOUT,
 } from "../data/votes.js";
 
+// 開票地圖（舊版）：新手時期做的第一版，留著當紀念
 const MapPage = () => {
   const [clickedCountry, setClickedCountry] = useState(null);
   const [candidateId, setCandidateId] = useState(0);
   const iframeRef = useRef(null);
 
+  // 最後一張載入完成的地圖；和目前要顯示的不同就代表還在載入
+  const [loadedMapUrl, setLoadedMapUrl] = useState(null);
+
   const candidate = CANDIDATES[candidateId];
+  const mapLoaded = loadedMapUrl === candidate.mapUrl;
   const city = findCity(clickedCountry);
   const votes = getAreaTotal(clickedCountry);
   const shares = toShares(votes);
@@ -69,8 +75,20 @@ const MapPage = () => {
                 ref={iframeRef}
                 title={`${candidate.name}得票分布地圖`}
                 // 切換候選人時 iframe 會重新載入，載入後補傳目前的縣市
-                onLoad={() => clickedCountry && postCountyToMap(clickedCountry)}
+                onLoad={() => {
+                  setLoadedMapUrl(candidate.mapUrl);
+                  if (clickedCountry) postCountyToMap(clickedCountry);
+                }}
               ></iframe>
+              {!mapLoaded && (
+                <div className="mapLoading" role="status">
+                  <span
+                    className="mapLoadingDot"
+                    style={{ backgroundColor: candidate.color }}
+                  ></span>
+                  地圖載入中…
+                </div>
+              )}
             </div>
             {/* 地圖下面的東西 start */}
             <div id="cardVotes">
@@ -97,12 +115,13 @@ const MapPage = () => {
                   {CANDIDATES.map((c) => (
                     <p
                       key={c.id}
-                      className="barSegment"
+                      className={`barSegment ${
+                        c.id === candidateId ? "isSelected" : ""
+                      }`}
                       title={`${c.name} ${shares[c.key].toFixed(1)}%`}
                       style={{
                         width: `${shares[c.key]}%`,
                         background: c.color,
-                        opacity: c.id === candidateId ? 1 : 0.35,
                       }}
                     >
                       {shares[c.key] >= 8 ? `${shares[c.key].toFixed(1)}%` : ""}
@@ -113,7 +132,7 @@ const MapPage = () => {
 
               {/* ↓開票狀態↓ */}
               <div id="voteStatus">
-                <p>已開票</p>
+                <p>最終結果</p>
               </div>
               {/* ↓政黨顏色小科普（點擊切換地圖）↓ */}
               <div id="partyColor">
@@ -150,6 +169,7 @@ const MapPage = () => {
           handleSelectedArea={handleSelectedArea}
         />
       </div>
+      <MapVersionSwitch />
     </div>
   );
 };

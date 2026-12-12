@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Header from "./components/header.jsx";
-import Footer from "./components/footer.jsx";
 import Overlay from "./components/overlayWin.jsx";
 import { SHARE_MESSAGES } from "./utils/share.js";
 import "./styles/style.css";
@@ -69,10 +68,15 @@ const Layout = () => {
         onShareResult={handleShareResult}
         {...fontControls}
       />
-      <main style={{ zoom: fontControls.fontScale }}>
+      {/* --font-scale：讓頁面在放大字體時仍能算出剛好一個畫面的高度 */}
+      <main
+        style={{
+          zoom: fontControls.fontScale,
+          "--font-scale": fontControls.fontScale,
+        }}
+      >
         <Outlet context={{ openOverlay: (id) => changeState(true, id) }} />
       </main>
-      <Footer />
       <div className="toast" role="status" aria-live="polite">
         {toast && <p>{toast}</p>}
       </div>

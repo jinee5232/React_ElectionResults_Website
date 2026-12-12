@@ -4,17 +4,14 @@ import CloseObtn from "/icon/btn_close_orange.png";
 import BGtasi from "/images/tasi_bg.webp";
 import PTtasi from "/images/tasi_photo.webp";
 import SLtasi from "/images/tasi_slogan.webp";
-import BTtasi from "/images/tasi_battle.webp";
 import TGtasi from "/icon/tasi_triangle.png";
 import BGhan from "/images/han_bg.webp";
 import PThan from "/images/han_photo.webp";
 import SLhan from "/images/han_slogan.webp";
-import BThan from "/images/han_battle.webp";
 import TGhan from "/icon/han_triangle.png";
 import BGsong from "/images/song_bg.webp";
 import PTsong from "/images/song_photo.webp";
 import SLsong from "/images/song_slogan.webp";
-import BTsong from "/images/song_battle.webp";
 import TGsong from "/icon/song_triangle.png";
 
 /*
@@ -28,14 +25,15 @@ export const CANDIDATES = [
     name: "蔡英文",
     nickname: "辣小英",
     party: "民進黨",
-    color: "#1b9431",
+    color: "#1b9431", // 三黨顏色和 style.css 的 --color-green / blue / orange 一致
     mapUrl: "https://plotdb.io/v/chart/34089",
+    // 戰力指數（雷達圖）：0–6，最外圈是 6
+    stats: { 智慧: 5, 詼諧: 5, 進攻: 4, 防守: 3, 續航: 4, 經驗: 4 },
     overlay: {
       background: BGtasi,
       closeIcon: CloseGbtn,
       photo: PTtasi,
       slogan: SLtasi,
-      battle: BTtasi,
       triangle: TGtasi,
     },
     education: [
@@ -64,12 +62,12 @@ export const CANDIDATES = [
     party: "國民黨",
     color: "#000095",
     mapUrl: "https://plotdb.io/v/chart/34088",
+    stats: { 智慧: 3, 詼諧: 6, 進攻: 6, 防守: 4, 續航: 3, 經驗: 3 },
     overlay: {
       background: BGhan,
       closeIcon: CloseBbtn,
       photo: PThan,
       slogan: SLhan,
-      battle: BThan,
       triangle: TGhan,
     },
     education: [
@@ -101,12 +99,12 @@ export const CANDIDATES = [
     party: "親民黨",
     color: "#ff6310",
     mapUrl: "https://plotdb.io/v/chart/34083",
+    stats: { 智慧: 4, 詼諧: 4, 進攻: 2, 防守: 4, 續航: 6, 經驗: 5 },
     overlay: {
       background: BGsong,
       closeIcon: CloseObtn,
       photo: PTsong,
       slogan: SLsong,
-      battle: BTsong,
       triangle: TGsong,
     },
     education: [

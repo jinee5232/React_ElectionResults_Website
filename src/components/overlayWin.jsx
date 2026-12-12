@@ -4,6 +4,7 @@ import Shareicon from "../assets/Svg/share.svg?react";
 import Bigicon from "../assets/Svg/font_big.svg?react";
 import { CANDIDATES, parseQuote } from "../data/candidates.js";
 import { clickable } from "../utils/a11y.js";
+import RadarChart from "./RadarChart.jsx";
 import { shareOrCopy } from "../utils/share.js";
 import "../styles/overlay.css";
 
@@ -151,11 +152,9 @@ const OverlayWin = ({
               ))}
             </div>
 
-            <img
-              className="battle_photo"
-              src={overlay.battle}
-              alt={`${item.name}戰力指數`}
-            />
+            <div className="battle_photo">
+              <RadarChart key={item.id} stats={item.stats} name={item.name} />
+            </div>
           </div>
         </div>
       </div>

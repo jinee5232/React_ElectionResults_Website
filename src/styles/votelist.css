@@ -1,82 +1,60 @@
 * {
   font-family: Arial, Helvetica, sans-serif;
 }
+/* ↓縣市 / 鄉鎮下拉選單↓ */
 .select-area {
-  width: 45%;
-  height: 30px;
   position: relative;
-  display: block;
-  margin: 0 auto;
-  color: #cccccc;
-  text-align: left;
-  user-select: none;
-  -webkit-touch-callout: none;
-
+  flex: 1 1 0;
+  min-width: 0;
+}
+.select-area + .select-area {
+  margin-left: 12px;
+}
+.area-town {
+  width: 100%;
+  height: 50px;
+  box-sizing: border-box;
+  padding: 0 44px 0 16px;
+  border: 2px solid var(--color-navy);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--color-navy);
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23363062%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E")
+    right 14px center / 18px no-repeat;
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+.area-town:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-navy);
+}
+.area-town:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+.area-town:disabled {
+  border-color: #c9c4d8;
+  background-color: #f4f2f9;
+  opacity: 1;
+  box-shadow: none;
+  color: #a39fb5;
+  cursor: not-allowed;
+}
+.area-town option {
+  color: var(--color-text);
+  font-weight: 500;
+}
+@media (max-width: 64em) {
   .area-town {
-    position: relative;
-    width: 100%;
-    display: block;
-    background-color: #ffffff;
-    z-index: 1;
-    padding: 1em;
-    border-radius: 10px;
-    cursor: pointer;
+    height: 44px;
     font-size: 16px;
-    /* 移除箭頭 */
-    appearance: none;
-    -moz-appearance: none;
-    -webkit-appearance: none;
-    background: url("/icon/arrow01.png") 90% / 15% no-repeat #fff;
-
-    &:hover {
-      background: darken(#64809c, 2%);
-    }
-
-    &:after {
-      position: absolute;
-      right: 1em;
-      top: 50%;
-      /* transform: translateY(-50%); */
-      font-family: "FontAwesome";
-      content: "\f078";
-      z-index: 10;
-    }
-
-    .city-option {
-      color: brown;
-    }
-  }
-
-  &.is-open {
-    .placeholder:after {
-      content: "\f077";
-    }
-    ul {
-      display: block;
-    }
-  }
-
-  &.select--white {
-    .placeholder {
-      background: #fff;
-      color: #999;
-      &:hover {
-        background: darken(#fff, 2%);
-      }
-    }
-  }
-
-  option {
-    display: block;
-    text-align: left;
-    padding: 0.8em 1em 0.8em 1em;
-    color: #999;
-    cursor: pointer;
-
-    &:hover {
-      background: #4ebbf0;
-      color: #fff;
-    }
   }
 }
 
@@ -109,7 +87,7 @@
   font-size: 24px;
   font-weight: 500;
   letter-spacing: 3.6px;
-  color: #827397;
+  color: var(--color-purple);
   margin: 0 auto;
   align-self: center;
 }
@@ -120,7 +98,7 @@
   height: 60px;
   display: flex;
   align-items: center;
-  margin: 20px 0;
+  margin: 8px 0 4px;
 }
 #statusText > p {
   font-size: 16px;
@@ -129,11 +107,18 @@
   letter-spacing: 2.4px;
   margin: 0;
 }
+#refresh-time span {
+  display: block;
+}
+#refresh-time time {
+  font-variant-numeric: tabular-nums;
+}
 /* ↑更新頻率的字↑ */
 /* ↓那堆長條圖的底和框↓ */
 #sortList {
   width: 100%;
-  height: 80%;
+  flex: 1;
+  min-height: 0;
   border-radius: 26px;
   display: flex;
   flex-direction: column;
@@ -181,10 +166,23 @@
 #cScroll {
   width: 50px;
   height: 250px;
-  border-radius: 45px;
   display: flex;
   margin-top: 107px;
-  background-color: #ffffff;
+}
+/* 軌道：細長白條，和下拉選單同樣的深藍框 + 錯位陰影 */
+#cScroll::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  border: 2px solid var(--color-navy);
+  border-radius: 9px;
+  background-color: #fff;
+  box-shadow: 3px 3px 0 var(--color-navy);
 }
 #cInfor {
   margin-top: 134px;
@@ -235,35 +233,37 @@
 .listChart {
   display: flex;
   flex-direction: column;
-  margin: 5px auto;
-  height: 70px;
+  margin: 4px auto;
   width: 90%;
-  padding: 5px 0;
+  padding: 8px 0;
   h4 {
-    font-size: 28px;
-    left: 0;
-    line-height: 32px;
+    font-size: 22px;
+    line-height: 28px;
     margin: 0;
+    color: var(--color-text);
   }
   .nums-vote {
     display: flex;
     width: 100%;
-    height: 30px;
-    margin: 5px auto;
-    line-height: 30px;
-    text-align: center;
+    height: 22px;
+    margin: 6px auto 4px;
+    border-radius: 4px;
+    overflow: hidden;
     align-items: center;
+    div {
+      height: 100%;
+    }
     .chart_green {
       height: 100%;
-      background-color: #1b9431;
+      background-color: var(--color-green);
     }
     .chart_blue {
       height: 100%;
-      background-color: #000095;
+      background-color: var(--color-blue);
     }
     .chart_orange {
       height: 100%;
-      background-color: #ff6310;
+      background-color: var(--color-orange);
     }
   }
 }
@@ -295,13 +295,54 @@
 
     justify-content: flex-start;
   }
+  #voteList {
+    flex-direction: column;
+  }
+  /* 手機版：右側按鈕改成列表上方的一排 */
   #voteListBtn {
+    order: -1;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  #voteListBtn .circleOF {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    background-image: none; /* 圖示由 <img> 顯示，避免畫兩次 */
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(54, 48, 98, 0.2);
+  }
+  #voteListBtn .circleOF img {
+    width: 26px;
+    height: 26px;
+  }
+  #cScroll {
     display: none;
   }
   #searchList {
     width: 100%;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     margin-right: 0;
+  }
+  #statusText {
+    width: 100%;
+    height: auto;
+  }
+  #statusText > p {
+    letter-spacing: 1px;
+  }
+  #voteList .infoPanel {
+    top: 56px;
+    right: 0;
+    bottom: auto;
+    width: auto;
+    max-width: 320px;
   }
 }
 
@@ -316,7 +357,7 @@
   border-radius: 16px;
   background-color: #fff;
   box-shadow: 0 4px 16px rgba(54, 48, 98, 0.25);
-  color: #363062;
+  color: var(--color-navy);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -346,9 +387,140 @@
 .infoPanel button {
   margin-top: 4px;
   padding: 4px 14px;
-  border: 1px solid #827397;
+  border: 1px solid var(--color-purple);
   border-radius: 14px;
   background: none;
-  color: #363062;
+  color: var(--color-navy);
   cursor: pointer;
+}
+
+/* ↓列表上方：圖例 + 排序↓ */
+.listToolbar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.listLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.listLegend li,
+.listPcts li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.listLegend span,
+.listPcts span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.listSort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.listSort select {
+  padding: 4px 28px 4px 10px;
+  border: 2px solid var(--color-navy);
+  border-radius: 8px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23363062%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E")
+    right 8px center / 12px no-repeat;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.listSort select:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+/* ↓每一列：名稱 + 總票數、百分比↓ */
+.listHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.listTotal {
+  color: #4a4470;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.listPcts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.listPcts .isWinner {
+  font-weight: 700;
+}
+
+/* ↓還沒捲到底時，底部淡出提示還有內容↓ */
+#sortList.hasMore {
+  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
+  mask-image: linear-gradient(to bottom, #000 85%, transparent);
+}
+#sortList:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+/* ↓右側捲軸（跟著列表移動）↓ */
+#cScroll {
+  position: relative;
+  cursor: pointer;
+}
+.scrollThumb {
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background-color: var(--color-navy);
+  transition: top 0.1s linear, background-color 0.15s;
+}
+#cScroll:hover .scrollThumb {
+  background-color: var(--color-red);
+}
+.scrollThumb {
+  cursor: grab;
+  touch-action: none;
+}
+/* 滑塊很細，加大可以抓的範圍 */
+.scrollThumb::before {
+  content: "";
+  position: absolute;
+  inset: -4px -14px;
+}
+.scrollThumb.isDragging {
+  cursor: grabbing;
+  background-color: var(--color-red);
+  transition: background-color 0.15s;
 }

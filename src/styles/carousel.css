@@ -8,23 +8,6 @@
   text-align: center;
 }
 
-.left-rect {
-  position: absolute;
-  width: 150px;
-  height: 118px;
-  top: 5%;
-  /* left: 330px; */
-}
-
-.right-rect {
-  position: absolute;
-  width: 200px;
-  height: 150px;
-  right: 0;
-  bottom: 35%;
-  /* left: 923px; */
-}
-
 .mySwiper1,
 .mySwiper2 {
   width: 90%;
@@ -100,5 +83,25 @@
     height: auto;
     margin: auto;
     width: 90%;
+  }
+}
+
+/* 標語：三張疊在同一格；舊的先淡出，新的再淡入（同時淡會疊成一團字） */
+.sloganFade {
+  display: grid;
+}
+.sloganFade > img {
+  grid-area: 1 / 1;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.15s ease-in;
+}
+.sloganFade > img.isCurrent {
+  opacity: 1;
+  transition: opacity 0.2s ease-out 0.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sloganFade > img {
+    transition: none;
   }
 }
