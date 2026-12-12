@@ -99,13 +99,13 @@ header nav {
 #logo_img {
   width: 278px;
   height: 80px;
-  background-image: url("/public/icon/Logo/LOGO2.png");
+  background-image: url("/icon/Logo/LOGO2.png");
   background-repeat: no-repeat;
   background-size: cover;
 }
 
 .logo > a > #logo_img:hover {
-  background-image: url("/public/icon/Logo/LOGO2_hover.png");
+  background-image: url("/icon/Logo/LOGO2_hover.png");
 }
 /* .logo img {
   width: 200px;
