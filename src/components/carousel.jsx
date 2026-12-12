@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCards, Autoplay, Navigation, Controller } from "swiper/modules";
+import { EffectCards, Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-cards";
 import "swiper/css/navigation";
@@ -39,26 +39,27 @@ const SLIDES = [
   },
 ];
 
+// 無限循環：Swiper 的 loop 至少要 6 張左右才順，3 張卡片複製成 9 張（看起來還是 3 張）
+const LOOP_SLIDES = [...SLIDES, ...SLIDES, ...SLIDES];
+
 const prefersReducedMotion =
   typeof window !== "undefined" &&
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 const Carousel = () => {
-  const [firstSwiper, setFirstSwiper] = useState(null);
-  const [secondSwiper, setSecondSwiper] = useState(null);
+  // 目前是哪位候選人（0 / 1 / 2），標語跟著它顯示
+  const [current, setCurrent] = useState(0);
   const { openOverlay } = useOutletContext() ?? {};
 
   return (
     <div className="swiper-container">
-      {/* 候選人卡片 */}
+      {/* 候選人卡片：一直往同一個方向循環，不會跳回第一張 */}
       <Swiper
         className="mySwiper1"
         effect="cards"
         grabCursor={true}
-        modules={[EffectCards, Navigation, Autoplay, Controller]}
-        // 只有 3 張卡片，loop 模式張數不夠會卡住（卡片不動、只有標語在換），
-        // 改用 rewind：播到最後一張再回到第一張
-        rewind={true}
+        modules={[EffectCards, Navigation, Autoplay]}
+        loop={true}
         navigation={true}
         // 系統設定「減少動態效果」時不自動播放、切換不做動畫
         autoplay={
@@ -71,37 +72,33 @@ const Carousel = () => {
               }
         }
         speed={prefersReducedMotion ? 0 : 300}
-        onSwiper={setFirstSwiper}
-        controller={{ control: secondSwiper }}
+        onRealIndexChange={(swiper) =>
+          setCurrent(swiper.realIndex % SLIDES.length)
+        }
       >
-        {SLIDES.map((s) => (
-          <SwiperSlide key={s.id} className="sShadow">
+        {LOOP_SLIDES.map((s, i) => (
+          <SwiperSlide key={i} className="sShadow">
             <img
               src={s.card}
               alt={`${s.name}（點擊看介紹）`}
-              style={{ cursor: "pointer" }}
               {...clickable(() => openOverlay?.(s.id))}
             />
           </SwiperSlide>
         ))}
       </Swiper>
 
-      {/* 標語：跟著卡片一起切換 */}
-      <Swiper
-        className="mySwiper2 slogan"
-        modules={[Controller]}
-        rewind={true}
-        grabCursor={true}
-        speed={prefersReducedMotion ? 0 : 300}
-        onSwiper={setSecondSwiper}
-        controller={{ control: firstSwiper }}
-      >
+      {/* 標語：顯示目前那位候選人的，淡入淡出切換 */}
+      <div className="mySwiper2 slogan sloganFade" aria-live="polite">
         {SLIDES.map((s) => (
-          <SwiperSlide key={s.id}>
-            <img src={s.slogan} alt={s.sloganText} />
-          </SwiperSlide>
+          <img
+            key={s.id}
+            src={s.slogan}
+            alt={s.id === current ? s.sloganText : ""}
+            aria-hidden={s.id !== current}
+            className={s.id === current ? "isCurrent" : undefined}
+          />
         ))}
-      </Swiper>
+      </div>
     </div>
   );
 };

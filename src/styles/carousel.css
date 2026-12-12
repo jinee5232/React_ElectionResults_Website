@@ -85,3 +85,22 @@
     width: 90%;
   }
 }
+
+/* 標語：三張疊在同一格，目前那張淡入 */
+.sloganFade {
+  display: grid;
+}
+.sloganFade > img {
+  grid-area: 1 / 1;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+.sloganFade > img.isCurrent {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sloganFade > img {
+    transition: none;
+  }
+}
