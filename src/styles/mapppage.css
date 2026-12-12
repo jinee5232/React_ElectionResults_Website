@@ -340,3 +340,10 @@
     opacity: 1;
   }
 }
+
+/* 桌機：內容高 80vh、頁首 10vh，上方留 5vh 讓內容在剩下的空間置中 */
+@media (min-width: 769px) {
+  #main {
+    margin-top: calc(5vh / var(--font-scale, 1));
+  }
+}

@@ -86,7 +86,7 @@
   }
 }
 
-/* 標語：三張疊在同一格，目前那張淡入 */
+/* 標語：三張疊在同一格；舊的先淡出，新的再淡入（同時淡會疊成一團字） */
 .sloganFade {
   display: grid;
 }
@@ -94,10 +94,11 @@
   grid-area: 1 / 1;
   width: 100%;
   opacity: 0;
-  transition: opacity 0.3s ease-out;
+  transition: opacity 0.15s ease-in;
 }
 .sloganFade > img.isCurrent {
   opacity: 1;
+  transition: opacity 0.2s ease-out 0.15s;
 }
 @media (prefers-reduced-motion: reduce) {
   .sloganFade > img {
