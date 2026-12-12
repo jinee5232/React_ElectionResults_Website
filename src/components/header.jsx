@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "../styles/header.css";
 import Bigicon from "../assets/Svg/font_big.svg?react";
 import Smallicon from "../assets/Svg/font_small.svg?react";
@@ -70,10 +70,14 @@ const Header = ({
   const menuItems = (
     <>
       <li>
-        <Link to="mappage" onClick={() => setSidebar(false)}>
+        <NavLink
+          to="mappage"
+          className={({ isActive }) => (isActive ? "current" : undefined)}
+          onClick={() => setSidebar(false)}
+        >
           <img src={Livephoto} alt="" />
           開票地圖
-        </Link>
+        </NavLink>
       </li>
       {CANDIDATES.map((c) => (
         <li key={c.id}>
@@ -172,10 +176,14 @@ const Header = ({
             <div className="hameSidebar" id="mobile-menu">
               <ul className="sideMenu">
                 <li>
-                  <Link to="mappage" onClick={() => setSidebar(false)}>
+                  <NavLink
+          to="mappage"
+          className={({ isActive }) => (isActive ? "current" : undefined)}
+          onClick={() => setSidebar(false)}
+        >
                     <img src={Livephoto} alt="" />
                     開票地圖
-                  </Link>
+                  </NavLink>
                 </li>
                 {CANDIDATES.map((c) => (
                   <li key={c.id}>

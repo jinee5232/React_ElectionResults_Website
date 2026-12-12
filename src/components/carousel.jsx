@@ -7,8 +7,6 @@ import "swiper/css/effect-cards";
 import "swiper/css/navigation";
 import "../styles/carousel.css";
 import "swiper/css/pagination";
-import left_rectangle from "../assets/homepage/left_rectangle.png";
-import right_rectangle from "../assets/homepage/right_rectangle.png";
 import cadicate_T2 from "../assets/homepage/cadicate_T2.webp";
 import cadicate_H2 from "../assets/homepage/cadicate_H2.webp";
 import cadicate_S2 from "../assets/homepage/cadicate_S2.webp";
@@ -28,7 +26,6 @@ const Carousel = () => {
   const { openOverlay } = useOutletContext() ?? {};
   return (
     <div className="swiper-container">
-      <img className="left-rect" src={left_rectangle} alt="" />
       {/* Swiper 1 */}
       <Swiper
         effect={"cards"}
@@ -98,7 +95,6 @@ const Carousel = () => {
           </SwiperSlide>
         </div>
 
-        <img className="right-rect" src={right_rectangle} alt="" />
       </Swiper>
     </div>
   );

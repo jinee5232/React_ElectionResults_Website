@@ -27,13 +27,13 @@ body {
 .em-text {
   display: inline;
   margin: 0;
-  padding: 0;
+  padding: 0 0.2em;
   color: #b70404;
   font-size: 24px;
-  letter-spacing: 15%;
   font-weight: 600;
   line-height: 35px;
   border: 1px solid #b70404;
+  white-space: nowrap; /* 「格鬥大會」不要被拆成兩行 */
 }
 
 .text-container {
@@ -43,8 +43,15 @@ body {
   padding: 30px;
   display: inline-block;
   margin: auto;
-  text-align: justify;
+  text-align: left;
+  text-wrap: pretty; /* 避免最後一行只剩一兩個字 */
   flex-direction: row;
+}
+.text-container .text,
+.text-container .em-text {
+  font-size: clamp(18px, 1.5vw, 22px);
+  letter-spacing: 0.06em;
+  line-height: 1.9;
 }
 
 /* 這邊下面是開票啦 */
@@ -71,11 +78,12 @@ body {
   justify-content: center;
   h1 {
     color: #1a134f;
-    font-size: 80px;
-    letter-spacing: 15%;
+    font-size: clamp(44px, 4.6vw, 80px);
+    letter-spacing: 0.1em;
     font-weight: 700;
     line-height: 1.2em;
     margin: 10% auto;
+    white-space: nowrap;
     text-shadow: 0.05em 0.05em 0.05em #fffefe;
   }
 }
@@ -90,50 +98,47 @@ body {
   left: 375px;
   filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.25));
 }
-/* button */
+/* button：格鬥遊戲 START 風格的立體按鈕，按下去會壓到陰影上 */
 .check_btn {
   display: inline-block;
   text-decoration: none;
-  color: #120817;
-  background-color: #c02424;
-  width: 80%;
-  height: 90px;
-  border-radius: 0.25rem;
-}
-.check_btn:hover span {
-  background-color: #d9a3a3;
-}
-.check_btn:active span {
-  translate: none;
+  border-radius: 14px;
+  background-color: #1a134f; /* 錯位的深藍「陰影」 */
 }
 .check_btn span {
-  width: 82%;
-  line-height: 50px;
-  display: inherit;
-  font-size: 50px;
-  flex-wrap: nowrap;
+  display: block;
+  padding: 0.35em 0.9em;
+  border: 3px solid #1a134f;
   border-radius: inherit;
-  background-color: #e4b4b4;
-  padding: 1rem 2rem;
-  font-weight: bolder;
-  color: rgb(17, 155, 12);
-  text-align: center;
-  translate: 0.25rem -0.25rem;
-  border: 2px solid #c02424;
-  transition: translate 100ms cubic-bezier(15, 25, 5, 45),
-    background-color 250ms;
+  background-color: #f7d518;
+  color: #1a134f;
+  font-size: clamp(32px, 3.2vw, 50px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  white-space: nowrap;
+  translate: -6px -6px;
+  transition: translate 120ms ease-out, background-color 200ms;
+}
+.check_btn:hover span {
+  background-color: #ffe34d;
+  translate: -8px -8px;
+}
+.check_btn:active span {
+  translate: 0 0;
+}
+.check_btn:focus-visible {
+  outline: 3px solid #b70404;
+  outline-offset: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .check_btn span {
+    transition: none;
+  }
 }
 @media (max-width: 1440px) {
   .container {
     width: 100vw;
-    .left-section {
-      h1 {
-        font-size: 60px;
-      }
-      .check_btn span {
-        padding: 1rem 1.5rem;
-      }
-    }
   }
 }
 @media only screen and (max-width: 768px) {
@@ -173,15 +178,6 @@ body {
       margin: 5% auto;
       text-shadow: 0.05em 0.05em 0.05em #fffefe;
     }
-  }
-  .check_btn {
-    width: 70%;
-  }
-  .check_btn span {
-    width: 80%;
-    padding: 1rem;
-    translate: 0rem -0.25rem;
-    border: 1px solid #c02424;
   }
   .text-container {
     width: 90vw;

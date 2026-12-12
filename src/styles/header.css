@@ -38,6 +38,23 @@ header {
   height: 10vh;
   box-shadow: 0 0px 10px rgba(0, 0, 0, 0.3);
 }
+/*
+ * 半透明白底：手機捲動時內容不會和 Logo、選單疊在一起。
+ * 模糊效果放在 ::before，不直接加在 header 上，
+ * 否則 header 裡 position: fixed 的元素（分享列、選單遮罩）會被侷限在 header 內。
+ */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.sideMenu a.current {
+  color: #b70404;
+}
 header.isTop .wrap {
   height: 80px;
 }
@@ -181,7 +198,7 @@ header .wrap {
   display: block;
   padding: 10px 0px;
   margin: 0px 8px;
-  color: #9d8561;
+  color: #363062;
   font-size: 28px;
   font-weight: 600;
 }

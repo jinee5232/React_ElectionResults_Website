@@ -2,9 +2,15 @@ import "../styles/footer.css";
 
 const Footer = () => {
   return (
-    <div className="footer">
-      <p>資料來源：政府資料開放平台 | 網站版權所有◎▼◎</p>
-    </div>
+    <footer className="footer">
+      <p>
+        <span>資料來源：政府資料開放平台</span>
+        <span className="footerSep" aria-hidden="true">
+          ｜
+        </span>
+        <span>網站版權所有 ◎▼◎</span>
+      </p>
+    </footer>
   );
 };
 

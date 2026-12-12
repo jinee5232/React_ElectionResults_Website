@@ -1,29 +1,45 @@
 .footer {
   box-sizing: border-box;
   position: absolute;
-  width: 100%;
-  height: 100px;
   bottom: 0;
-  text-align: center;
+  width: 100%;
+  min-height: 64px;
+  display: flex;
   align-items: center;
-  background-color: rgba(55, 49, 99, 0.7);
+  justify-content: center;
+  padding: 12px 20px;
+  background-color: rgba(42, 37, 80, 0.82);
   backdrop-filter: blur(5px);
-  color: #cccccc;
+  color: #fff;
+  text-align: center;
   p {
-    display: inline-block;
-    line-height: 60px;
-    font-size: 20px;
+    margin: 0;
+    font-size: 16px;
     font-weight: 500;
-    letter-spacing: 3px;
-    vertical-align: middle;
+    letter-spacing: 2px;
+    line-height: 1.8;
   }
+  span {
+    display: inline-block; /* 換行只會發生在兩段之間 */
+  }
+}
+.footerSep {
+  margin: 0 0.6em;
+  opacity: 0.6;
 }
 @media only screen and (max-width: 768px) {
   .footer {
     position: relative;
     p {
-      line-height: 2rem;
-      font-size: 1rem;
+      font-size: 14px;
+      letter-spacing: 1px;
     }
+  }
+  /* 手機：兩段各佔一行，不顯示分隔線 */
+  .footer span {
+    display: block;
+  }
+  .footerSep {
+    display: none !important;
   }
 }
