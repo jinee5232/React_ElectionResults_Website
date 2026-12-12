@@ -188,6 +188,42 @@
 .battle_photo {
   margin: 30px 0;
 }
+/* 戰力指數雷達圖（顏色照原本的圖片） */
+.radarChart {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.radarBg {
+  fill: #d9bfc8;
+}
+.radarRing {
+  fill: none;
+  stroke: #3d3770;
+  stroke-width: 1.4;
+}
+.radarAxis {
+  stroke: #3d3770;
+  stroke-width: 1;
+  stroke-opacity: 0.5;
+}
+.radarArea {
+  fill: rgba(255, 92, 92, 0.72);
+}
+.radarDot {
+  fill: var(--color-red);
+}
+.radarLabelBg {
+  fill: var(--color-purple);
+}
+.radarLabel {
+  fill: #fff;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
 @media only screen and (max-width: 768px) {
   .overlay_contain {
     display: flex;
