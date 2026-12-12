@@ -1,0 +1,134 @@
+/* 開票地圖：新版／舊版切換 + 版本說明 */
+.mapVer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+/* 舊版頁面：浮在左下角（頁尾上方） */
+.mapVer.isFloating {
+  position: fixed;
+  left: 24px;
+  bottom: 84px;
+  z-index: 8;
+}
+
+.mapVerSwitch {
+  display: flex;
+  padding: 3px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  background-color: #fff;
+}
+.mapVerSwitch a {
+  padding: 3px 12px;
+  border-radius: 999px;
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.mapVerSwitch a:hover {
+  background-color: #eef0f6;
+}
+.mapVerSwitch a.active {
+  background-color: var(--color-ink);
+  color: #fff;
+}
+
+.mapVerInfo {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 50%;
+  background-color: #fff;
+  color: var(--color-ink);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.mapVerInfo:hover,
+.mapVerInfo[aria-expanded="true"] {
+  background-color: var(--color-yellow);
+}
+.mapVerSwitch a:focus-visible,
+.mapVerInfo:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+.mapVerNote {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 20;
+  width: 300px;
+  padding: 14px 16px;
+  border: 2px solid var(--color-ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--color-ink);
+  background-color: #fff;
+  color: var(--color-ink);
+  text-align: left;
+  animation: mapVerIn 0.18s ease-out;
+}
+.mapVer.isFloating .mapVerNote {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 10px);
+  left: 0;
+}
+.mapVerNote h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.mapVerNote dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 10px;
+  margin: 0;
+}
+.mapVerNote dt {
+  font-size: 13px;
+  font-weight: 800;
+}
+.mapVerNote dd {
+  margin: 0;
+  color: #4a4668;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@keyframes mapVerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .mapVer.isFloating {
+    left: 12px;
+    bottom: 16px;
+  }
+  .mapVerNote {
+    width: min(300px, calc(100vw - 32px));
+  }
+  /* 新版在手機上，切換放在標題下方靠左，說明往右展開 */
+  .mapVer:not(.isFloating) .mapVerNote {
+    right: auto;
+    left: 0;
+  }
+}

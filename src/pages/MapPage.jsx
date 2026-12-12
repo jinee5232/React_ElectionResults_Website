@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import "../styles/mapppage.css";
 import Votelist from "../components/votelist.jsx";
+import MapVersionSwitch from "../components/MapVersionSwitch.jsx";
 import { CANDIDATES } from "../data/candidates.js";
 import { clickable } from "../utils/a11y.js";
 import {
@@ -10,6 +11,7 @@ import {
   NATIONAL_TURNOUT,
 } from "../data/votes.js";
 
+// 開票地圖（舊版）：新手時期做的第一版，留著當紀念
 const MapPage = () => {
   const [clickedCountry, setClickedCountry] = useState(null);
   const [candidateId, setCandidateId] = useState(0);
@@ -167,6 +169,7 @@ const MapPage = () => {
           handleSelectedArea={handleSelectedArea}
         />
       </div>
+      <MapVersionSwitch floating />
     </div>
   );
 };

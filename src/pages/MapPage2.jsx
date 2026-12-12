@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import TaiwanMap from "../components/TaiwanMap.jsx";
+import MapVersionSwitch from "../components/MapVersionSwitch.jsx";
 import { CANDIDATES } from "../data/candidates.js";
 import {
   COUNTY_TOTALS,
@@ -20,7 +21,7 @@ import {
 } from "../utils/mapColor.js";
 import "../styles/mappage2.css";
 
-// 開票地圖2：自己畫的地圖（PlotDB 已停止服務）
+// 開票地圖（新版）：自己畫的地圖（PlotDB 已停止服務）
 // 地圖是主角，右邊是目前地區的結果和下一層地區列表，兩邊互相連動
 
 const pick = ({ tsai, han, song }) => ({ tsai, han, song });
@@ -167,11 +168,13 @@ const MapPage2 = () => {
           <h1>2020 總統大選開票結果</h1>
           <p>點地圖或右邊列表，查看各縣市、鄉鎮市區的得票。</p>
         </div>
-        <p className="m2Source">
-          資料來源：政府資料開放平台
-          <br />
-          網站版權所有 ◎▼◎
-        </p>
+        <div className="m2HeadSide">
+          <MapVersionSwitch />
+          <p className="m2Source">
+            <span>資料來源：政府資料開放平台</span>
+            <span>網站版權所有 ◎▼◎</span>
+          </p>
+        </div>
       </div>
 
       <div className="m2Sheet">

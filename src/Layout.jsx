@@ -16,7 +16,7 @@ const loadFontStep = () => {
 };
 
 // 這些頁面自己在頁面裡標資料來源，不顯示共用頁尾
-const NO_FOOTER = ["/mappage2"];
+const NO_FOOTER = ["/mappage"];
 
 const Layout = () => {
   const { pathname } = useLocation();
