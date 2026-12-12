@@ -82,13 +82,13 @@
 .Bigicon,
 .Smallicon {
   .OUO-1:hover {
-    fill: #827397;
+    fill: var(--color-purple);
   }
 }
 .Shareicon {
   width: 30px;
   height: 30px;
-  fill: #827298;
+  fill: var(--color-purple);
   .sharefill:hover {
     fill: #d8b9c3;
   }
@@ -97,7 +97,7 @@
   width: 75%;
   margin: 0 auto;
   h4 {
-    color: #363062;
+    color: var(--color-navy);
     font-size: 24px;
     font-weight: 600;
     line-height: 36px;
@@ -126,7 +126,7 @@
   justify-content: center;
   margin: 30px auto;
   h4 {
-    color: #363062;
+    color: var(--color-navy);
     font-size: 24px;
     font-weight: 600;
     line-height: 20px;
@@ -169,20 +169,20 @@
     white-space: nowrap;
   }
   .red {
-    color: #b70404;
-    border: 1px solid #b70404;
+    color: var(--color-red);
+    border: 1px solid var(--color-red);
   }
   .green {
-    color: #1b9431;
-    border: 1px solid #1b9431;
+    color: var(--color-green);
+    border: 1px solid var(--color-green);
   }
   .blue {
-    color: #000095;
-    border: 1px solid #000095;
+    color: var(--color-blue);
+    border: 1px solid var(--color-blue);
   }
   .orange {
-    color: #ff6310;
-    border: 1px solid #ff6310;
+    color: var(--color-orange);
+    border: 1px solid var(--color-orange);
   }
 }
 .battle_photo {

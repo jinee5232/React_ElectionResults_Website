@@ -73,7 +73,7 @@
   justify-content: space-between;
 }
 #placeName > h4 {
-  color: #363062;
+  color: var(--color-navy);
   font-size: 30px;
   font-weight: 600;
   letter-spacing: 4.8px;
@@ -133,11 +133,11 @@
 /* .cardRectangle {
   width: 5px;
   height: 100%;
-  background-color: #827397;
+  background-color: var(--color-purple);
 } */
 #voteRate > p {
   font-size: 16px;
-  color: #827397;
+  color: var(--color-purple);
   font-weight: 500;
   letter-spacing: 2.4px;
   margin: 0;
@@ -154,8 +154,8 @@
   /* justify-content: space-between;*/
   align-items: center;
 
-  border-right: 5px solid #827397;
-  border-left: 5px solid #827397;
+  border-right: 5px solid var(--color-purple);
+  border-left: 5px solid var(--color-purple);
 }
 
 /* ↑一排投票率↑ */
@@ -175,7 +175,7 @@
 }
 /* 目前地圖顯示的候選人：黃色外框 + 粗體 */
 .barSegment.isSelected {
-  box-shadow: inset 0 0 0 3px #f7d518;
+  box-shadow: inset 0 0 0 3px var(--color-yellow);
   font-weight: 700;
 }
 /* ↓開票狀態↓ */
@@ -190,10 +190,10 @@
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 2.4px;
-  color: #827397;
+  color: var(--color-purple);
   margin: 0;
   padding: 1px 3px 2px 3px;
-  border: 1px solid #827397;
+  border: 1px solid var(--color-purple);
 }
 
 /* ↑開票狀態↑ */
@@ -304,5 +304,38 @@
     background-color: rgba(255, 255, 255, 0.5);
     box-shadow: 4px 4px 8px 0px rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(4px);
+  }
+}
+
+/* ↓地圖 iframe 載入中↓ */
+.mapLoading {
+  position: absolute;
+  inset: 0;
+  z-index: 20; /* 蓋過 iframe（.mapgreen 是 15） */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #fff;
+  color: var(--color-navy);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.mapLoadingDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--color-green);
+  animation: mapPulse 1s ease-in-out infinite alternate;
+}
+@keyframes mapPulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 1;
   }
 }

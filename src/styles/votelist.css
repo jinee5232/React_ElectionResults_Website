@@ -109,7 +109,7 @@
   font-size: 24px;
   font-weight: 500;
   letter-spacing: 3.6px;
-  color: #827397;
+  color: var(--color-purple);
   margin: 0 auto;
   align-self: center;
 }
@@ -249,7 +249,7 @@
     font-size: 22px;
     line-height: 28px;
     margin: 0;
-    color: #2a2550;
+    color: var(--color-text);
   }
   .nums-vote {
     display: flex;
@@ -264,15 +264,15 @@
     }
     .chart_green {
       height: 100%;
-      background-color: #1b9431;
+      background-color: var(--color-green);
     }
     .chart_blue {
       height: 100%;
-      background-color: #000095;
+      background-color: var(--color-blue);
     }
     .chart_orange {
       height: 100%;
-      background-color: #ff6310;
+      background-color: var(--color-orange);
     }
   }
 }
@@ -366,7 +366,7 @@
   border-radius: 16px;
   background-color: #fff;
   box-shadow: 0 4px 16px rgba(54, 48, 98, 0.25);
-  color: #363062;
+  color: var(--color-navy);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -396,10 +396,10 @@
 .infoPanel button {
   margin-top: 4px;
   padding: 4px 14px;
-  border: 1px solid #827397;
+  border: 1px solid var(--color-purple);
   border-radius: 14px;
   background: none;
-  color: #363062;
+  color: var(--color-navy);
   cursor: pointer;
 }
 
@@ -420,7 +420,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: #2a2550;
+  color: var(--color-text);
   font-size: 14px;
   font-weight: 700;
 }
@@ -441,16 +441,16 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #2a2550;
+  color: var(--color-text);
   font-size: 14px;
   font-weight: 700;
 }
 .listSort select {
   padding: 4px 8px;
-  border: 1px solid #827397;
+  border: 1px solid var(--color-purple);
   border-radius: 8px;
   background-color: #fff;
-  color: #2a2550;
+  color: var(--color-text);
   font-size: 14px;
   cursor: pointer;
 }
@@ -474,7 +474,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: #2a2550;
+  color: var(--color-text);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -488,7 +488,7 @@
   mask-image: linear-gradient(to bottom, #000 85%, transparent);
 }
 #sortList:focus-visible {
-  outline: 3px solid #f7d518;
+  outline: 3px solid var(--color-yellow);
   outline-offset: 2px;
 }
 
@@ -506,5 +506,5 @@
   transition: top 0.1s linear;
 }
 #cScroll:hover .scrollThumb {
-  background-color: #827397;
+  background-color: var(--color-purple);
 }

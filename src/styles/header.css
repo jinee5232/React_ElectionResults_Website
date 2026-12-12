@@ -53,7 +53,7 @@ header::before {
   backdrop-filter: blur(8px);
 }
 .sideMenu a.current {
-  color: #b70404;
+  color: var(--color-red);
 }
 header.isTop .wrap {
   height: 80px;
@@ -198,14 +198,14 @@ header .wrap {
   display: block;
   padding: 10px 0px;
   margin: 0px 8px;
-  color: #363062;
+  color: var(--color-navy);
   font-size: 28px;
   font-weight: 600;
 }
 .menu a.current,
 .menu a:hover {
-  /* color: #827397; */
-  color: #b70404;
+  /* color: var(--color-purple); */
+  color: var(--color-red);
 }
 .menu a.current:before,
 .menu a:hover:before {
@@ -379,7 +379,7 @@ header li img {
 .shareIcon {
   width: 30px;
   height: 30px;
-  fill: #827298;
+  fill: var(--color-purple);
   .sharefill:hover {
     fill: #d8b9c3;
   }
@@ -387,7 +387,7 @@ header li img {
 .bigIcon,
 .smallIcon {
   .OUO-1:hover {
-    fill: #827397;
+    fill: var(--color-purple);
   }
 }
 
@@ -456,7 +456,7 @@ header .sideMenu li {
   align-items: center;
   gap: 12px;
   min-height: 56px;
-  color: #363062;
+  color: var(--color-navy);
   font-size: 22px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -464,7 +464,7 @@ header .sideMenu li {
 }
 .sideMenu a:hover,
 .sideMenu a:active {
-  color: #b70404;
+  color: var(--color-red);
 }
 header .sideMenu img {
   width: 26px;
@@ -472,7 +472,7 @@ header .sideMenu img {
 }
 .sideMenu small {
   margin-left: auto;
-  color: #827397;
+  color: var(--color-purple);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 1px;
@@ -492,7 +492,7 @@ header .sideMenu img {
 }
 .sideToolsLabel {
   margin-right: auto;
-  color: #363062;
+  color: var(--color-navy);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -519,7 +519,7 @@ header .sideMenu img {
   margin-top: 16px;
   min-height: 48px;
   border-radius: 24px;
-  background-color: #363062;
+  background-color: var(--color-navy);
   color: #fff;
   font-size: 16px;
   font-weight: 700;

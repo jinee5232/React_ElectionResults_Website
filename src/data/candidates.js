@@ -28,7 +28,7 @@ export const CANDIDATES = [
     name: "蔡英文",
     nickname: "辣小英",
     party: "民進黨",
-    color: "#1b9431",
+    color: "#1b9431", // 三黨顏色和 style.css 的 --color-green / blue / orange 一致
     mapUrl: "https://plotdb.io/v/chart/34089",
     overlay: {
       background: BGtasi,

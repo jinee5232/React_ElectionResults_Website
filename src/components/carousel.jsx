@@ -20,6 +20,10 @@ import {
   Pagination,
   Controller,
 } from "swiper/modules";
+const prefersReducedMotion =
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
 const Carousel = () => {
   const [firstSwiper, setFirstSwiper] = useState(null);
   const [secondSwiper, setSecondSwiper] = useState(null);
@@ -33,11 +37,13 @@ const Carousel = () => {
         modules={[EffectCards, Navigation, Pagination, Autoplay, Controller]}
         loop={true}
         navigation={true}
-        autoplay={{
-          delay: 3000,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
+        // 系統設定「減少動態效果」時不自動播放、切換不做動畫
+        autoplay={
+          prefersReducedMotion
+            ? false
+            : { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }
+        }
+        speed={prefersReducedMotion ? 0 : 300}
         onSwiper={setFirstSwiper}
         controller={{ control: secondSwiper }}
         className="mySwiper1"

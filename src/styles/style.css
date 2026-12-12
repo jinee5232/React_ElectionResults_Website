@@ -1,3 +1,22 @@
+/*
+ * 網站共用顏色。
+ * 三黨顏色同時寫在 src/data/candidates.js（JS 裡的長條圖、圓點用），改的話兩邊一起改。
+ */
+:root {
+  /* 政黨 */
+  --color-green: #1b9431; /* 民進黨 */
+  --color-blue: #000095; /* 國民黨 */
+  --color-orange: #ff6310; /* 親民黨 */
+
+  /* 文字與主色 */
+  --color-ink: #1a134f; /* 大標題、按鈕陰影 */
+  --color-navy: #363062; /* 小標題、選單 */
+  --color-text: #2a2550; /* 列表文字 */
+  --color-purple: #827397; /* 輔助文字、框線 */
+  --color-yellow: #f7d518; /* 強調、焦點外框 */
+  --color-red: #b70404; /* 「格鬥大會」、目前頁面 */
+}
+
 body {
   background-color: rgba(255, 255, 255, 0.4);
   background-blend-mode: lighten;
@@ -50,7 +69,7 @@ Overlay {
 [role="button"]:focus-visible,
 select:focus-visible,
 a:focus-visible {
-  outline: 3px solid #f7d518;
+  outline: 3px solid var(--color-yellow);
   outline-offset: 2px;
 }
 
@@ -58,4 +77,16 @@ a:focus-visible {
 [aria-disabled="true"] {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+/* ↓系統設定「減少動態效果」：動畫與轉場瞬間完成（最終狀態不變）↓ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -15,7 +15,11 @@ const MapPage = () => {
   const [candidateId, setCandidateId] = useState(0);
   const iframeRef = useRef(null);
 
+  // 最後一張載入完成的地圖；和目前要顯示的不同就代表還在載入
+  const [loadedMapUrl, setLoadedMapUrl] = useState(null);
+
   const candidate = CANDIDATES[candidateId];
+  const mapLoaded = loadedMapUrl === candidate.mapUrl;
   const city = findCity(clickedCountry);
   const votes = getAreaTotal(clickedCountry);
   const shares = toShares(votes);
@@ -69,8 +73,20 @@ const MapPage = () => {
                 ref={iframeRef}
                 title={`${candidate.name}得票分布地圖`}
                 // 切換候選人時 iframe 會重新載入，載入後補傳目前的縣市
-                onLoad={() => clickedCountry && postCountyToMap(clickedCountry)}
+                onLoad={() => {
+                  setLoadedMapUrl(candidate.mapUrl);
+                  if (clickedCountry) postCountyToMap(clickedCountry);
+                }}
               ></iframe>
+              {!mapLoaded && (
+                <div className="mapLoading" role="status">
+                  <span
+                    className="mapLoadingDot"
+                    style={{ backgroundColor: candidate.color }}
+                  ></span>
+                  地圖載入中…
+                </div>
+              )}
             </div>
             {/* 地圖下面的東西 start */}
             <div id="cardVotes">
