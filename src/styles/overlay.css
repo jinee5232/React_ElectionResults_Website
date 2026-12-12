@@ -1,5 +1,6 @@
 #intr_window {
   position: fixed;
+  inset: 0; /* 沒寫的話手機上會從頁首下方才開始，頁首沒被遮住 */
   z-index: 20;
   display: flex;
 }
@@ -38,13 +39,24 @@
   }
   padding: 20px;
 }
+/* 關閉鈕：捲動時固定在右上角，高度 0 不佔版面，白色圓底避免跟內容混在一起 */
 .overlay_controls {
   position: sticky;
-  left: 95%;
-  top: 20px;
+  top: 0;
+  z-index: 2;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start; /* 容器高度是 0，不要把圖片也壓扁 */
   img {
-    width: 30px;
+    flex: none;
+    width: 26px;
+    height: 26px;
     padding: 10px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(54, 48, 98, 0.3);
+    cursor: pointer;
   }
 }
 .overlay_contain {
@@ -89,37 +101,25 @@
     font-size: 24px;
     font-weight: 600;
     line-height: 36px;
-    letter-spacing: 15%;
-    margin-top: 50px;
+    letter-spacing: 0.15em;
+    margin: 40px 0 8px;
   }
   p {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 600;
-    line-height: 20px;
-    letter-spacing: 15%;
-    margin-top: 15px;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+    margin: 14px 0 0;
   }
   .p_year {
-    font-size: 20px;
+    color: #5a5480;
+    font-size: 16px;
     font-weight: 500;
-    line-height: 20px;
-    letter-spacing: 15%;
-    margin-top: 5px;
+    margin-top: 2px;
   }
 }
 .contain_slogan {
   margin: 0 auto;
-  .slogan_triangle {
-    display: inline-block;
-    margin: 15px;
-    background-repeat: no-repeat;
-    text-align: justify;
-  }
-}
-.text-container {
-  display: inline;
-  text-align: justify;
-  flex-direction: row;
 }
 .content_battle {
   display: flex;
@@ -134,34 +134,39 @@
     margin-top: 20px;
   }
 }
+/*
+ * 一則語錄：三角形在左上，整段文字往右縮排對齊（懸掛縮排），
+ * 靠左對齊，不再用左右對齊把空白撐開
+ */
 .slogan_triangle {
   position: relative;
-  display: inline-block;
-  margin: 15px;
+  display: block;
+  margin: 0 0 22px;
+  padding-left: 2.2em;
   background-repeat: no-repeat;
-  text-align: justify;
+  background-position: 0 0.45em;
+  text-align: left;
+  text-wrap: pretty;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
   .p-1,
   .p-2 {
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 32px;
-    letter-spacing: 15%;
-  }
-  .p-1 {
-    display: inline-block;
-    text-indent: 2em;
-  }
-  .p-2 {
     display: inline;
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
   }
   .em-text {
-    display: inline-block;
-    margin: 0 5px;
-    padding: 0px 4px;
-    font-size: 20px;
-    letter-spacing: 15%;
-    font-weight: 600;
-    line-height: 32px;
+    display: inline;
+    margin: 0 3px;
+    padding: 1px 4px;
+    font-size: inherit;
+    font-weight: 700;
+    line-height: inherit;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
   }
   .red {
     color: #b70404;
@@ -193,8 +198,31 @@
       display: flex;
       flex-direction: column;
       justify-content: start;
-      width: 95%;
-      margin: 50px 0 10px;
+      width: 100%;
+      margin: 16px 0 10px;
     }
+  }
+  .overlay_container {
+    width: 92vw;
+    padding: 16px;
+    border-radius: 28px;
+  }
+  /* 手機：學經歷不要再縮排，字小一點才不會一直換行 */
+  .content_history {
+    width: 100%;
+    h4 {
+      font-size: 20px;
+      margin-top: 28px;
+    }
+    p {
+      font-size: 16px;
+    }
+    .p_year {
+      font-size: 14px;
+    }
+  }
+  .slogan_triangle {
+    font-size: 17px;
+    letter-spacing: 0.03em;
   }
 }
