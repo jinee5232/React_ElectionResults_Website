@@ -1,17 +1,14 @@
-/* 開票地圖：新版／舊版切換 + 版本說明 */
+/* 開票地圖：新版／舊版切換 + 版本說明
+ * 兩版都固定在同一個位置（頁首下方右側），切換時按鈕不會跳 */
 .mapVer {
-  position: relative;
+  position: fixed;
+  top: calc(10vh + 14px);
+  right: 28px;
+  z-index: 8;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-}
-/* 舊版頁面：浮在左下角 */
-.mapVer.isFloating {
-  position: fixed;
-  left: 24px;
-  bottom: 24px;
-  z-index: 8;
 }
 
 .mapVerSwitch {
@@ -79,12 +76,6 @@
   text-align: left;
   animation: mapVerIn 0.18s ease-out;
 }
-.mapVer.isFloating .mapVerNote {
-  top: auto;
-  right: auto;
-  bottom: calc(100% + 10px);
-  left: 0;
-}
 .mapVerNote h2 {
   margin: 0 0 8px;
   font-size: 15px;
@@ -118,17 +109,16 @@
   }
 }
 
+/* 手機：頁面會往下捲，改固定在右下角，說明往上展開 */
 @media (max-width: 768px) {
-  .mapVer.isFloating {
-    left: 12px;
+  .mapVer {
+    top: auto;
+    right: 12px;
     bottom: 16px;
   }
   .mapVerNote {
+    top: auto;
+    bottom: calc(100% + 10px);
     width: min(300px, calc(100vw - 32px));
-  }
-  /* 新版在手機上，切換放在標題下方靠左，說明往右展開 */
-  .mapVer:not(.isFloating) .mapVerNote {
-    right: auto;
-    left: 0;
   }
 }

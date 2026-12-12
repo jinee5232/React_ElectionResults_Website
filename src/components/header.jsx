@@ -68,10 +68,11 @@ const Header = ({
     headerToLayout(true, id);
   };
 
-  // 桌機版選單和漢堡選單共用
+  // 桌機版選單：「開票地圖」是換頁；後面三位候選人是打開介紹彈窗，
+  // 用分隔線和政黨色點區分（手機版漢堡選單另外寫在下面）
   const menuItems = (
     <>
-      <li>
+      <li className="menuPage">
         <NavLink
           to="mappage"
           className={({ isActive }) => (isActive ? "current" : undefined)}
@@ -82,11 +83,14 @@ const Header = ({
         </NavLink>
       </li>
       {CANDIDATES.map((c) => (
-        <li key={c.id}>
+        <li key={c.id} className="menuCandidate">
           <a
             {...clickable(() => openCandidate(c.id))}
             aria-label={`${c.nickname}（${c.name}介紹）`}
+            aria-haspopup="dialog"
+            style={{ "--party": c.color }}
           >
+            <span className="menuDot" aria-hidden="true"></span>
             {c.nickname}
           </a>
         </li>

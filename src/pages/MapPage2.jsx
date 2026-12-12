@@ -168,9 +168,7 @@ const MapPage2 = () => {
           <h1>2020 總統大選開票結果</h1>
           <p>點地圖或右邊列表，查看各縣市、鄉鎮市區的得票。</p>
         </div>
-        <div className="m2HeadSide">
-          <MapVersionSwitch />
-        </div>
+        <MapVersionSwitch />
       </div>
 
       <div className="m2Sheet">

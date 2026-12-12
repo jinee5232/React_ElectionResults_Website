@@ -169,7 +169,7 @@ const MapPage = () => {
           handleSelectedArea={handleSelectedArea}
         />
       </div>
-      <MapVersionSwitch floating />
+      <MapVersionSwitch />
     </div>
   );
 };

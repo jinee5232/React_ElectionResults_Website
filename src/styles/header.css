@@ -217,6 +217,41 @@ header .wrap {
     height: 24px;
   }
 }
+/* 候選人（開彈窗）和「開票地圖」（換頁）分開：中間一條分隔線、名字前有政黨色點 */
+.menu > li.menuPage + li.menuCandidate {
+  margin-left: 22px;
+  padding-left: 42px;
+}
+.menu > li.menuPage + li.menuCandidate::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 2px;
+  height: 30px;
+  border-radius: 1px;
+  background-color: rgba(54, 48, 98, 0.2);
+  transform: translateY(-50%);
+}
+@media (max-width: 82.5em) {
+  .menu > li.menuPage + li.menuCandidate {
+    margin-left: 14px;
+    padding-left: 22px;
+  }
+}
+.menuDot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--party);
+}
+.menu .menuCandidate a:hover {
+  color: var(--party);
+}
+.menu .menuCandidate a:before {
+  background-color: var(--party);
+}
 .menu a img {
   flex: none;
   display: block;

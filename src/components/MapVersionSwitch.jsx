@@ -3,8 +3,8 @@ import { NavLink } from "react-router-dom";
 import "../styles/mapversion.css";
 
 // 開票地圖的新版／舊版切換，加上版本說明
-// floating：舊版頁面版面比較滿，按鈕改成浮在左下角
-const MapVersionSwitch = ({ floating = false }) => {
+// 新版、舊版都固定在同一個位置（見 mapversion.css）
+const MapVersionSwitch = () => {
   const [open, setOpen] = useState(false);
   const boxRef = useRef(null);
 
@@ -24,7 +24,7 @@ const MapVersionSwitch = ({ floating = false }) => {
   }, [open]);
 
   return (
-    <div className={`mapVer${floating ? " isFloating" : ""}`} ref={boxRef}>
+    <div className="mapVer" ref={boxRef}>
       <nav className="mapVerSwitch" aria-label="開票地圖版本">
         <NavLink to="/mappage" end>
           新版
