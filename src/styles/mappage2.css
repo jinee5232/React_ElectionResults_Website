@@ -31,7 +31,20 @@
 
 /* 標題 */
 .m2Head {
-  margin-bottom: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+/* 資料來源：放在標題右側，取代共用頁尾 */
+.m2Head .m2Source {
+  flex: none;
+  margin: 0;
+  color: var(--m2-sub);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: right;
 }
 .m2Head h1 {
   margin: 0;
@@ -46,11 +59,25 @@
   font-size: 15px;
 }
 
+/* 桌機：整頁剛好一個畫面（頁首 10vh；除以字體縮放比例抵銷 zoom） */
+@media (min-width: 64.0625em) {
+  .m2 {
+    display: flex;
+    flex-direction: column;
+    height: calc(90vh / var(--font-scale, 1));
+    padding-top: 20px;
+    padding-bottom: 24px;
+  }
+  .m2Sheet {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
 /* 一整張底板 */
 .m2Sheet {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr);
-  height: clamp(620px, calc(100vh - 230px), 820px);
   border: 2px solid var(--color-ink);
   border-radius: 20px;
   box-shadow: 6px 6px 0 var(--color-ink);
@@ -109,44 +136,39 @@
   min-height: 0;
 }
 
-/* 圖例 */
+/* 圖例：地圖下方一列，不壓到地圖 */
 .m2Legend {
-  position: absolute;
-  left: 20px;
-  bottom: 18px;
-  width: 210px;
-  font-size: 12px;
-  pointer-events: none;
-}
-.m2Legend p {
-  margin: 0 0 6px;
-  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 18px 14px;
   font-size: 13px;
 }
-.m2RampRow {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
+.m2Legend p {
+  margin: 0;
+  font-weight: 700;
 }
-.m2RampRow span {
+.m2RampItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-weight: 600;
 }
 .m2Ramp {
+  display: inline-block;
+  width: 90px;
   height: 10px;
   border-radius: 2px;
 }
-.m2Scale {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 3px;
+.m2Legend .num {
+  font-size: 14px;
+  font-weight: 600;
+}
+.m2LegendNote {
   color: var(--m2-sub);
 }
-.m2ScaleIndent {
-  margin-left: 60px;
-}
-.m2Scale b {
+.m2LegendNote b {
   color: var(--color-ink);
   font-size: 14px;
   font-weight: 600;
@@ -448,13 +470,6 @@
     flex: none;
     height: min(100vw, 520px);
   }
-  /* 手機版圖例放在地圖下方，不壓到地圖 */
-  .m2Legend {
-    position: static;
-    width: auto;
-    max-width: 260px;
-    padding: 4px 16px 14px;
-  }
   .m2Panel {
     padding: 16px 16px 0;
   }
@@ -481,5 +496,57 @@
 @media (max-width: 768px) {
   .m2 {
     padding-top: calc(10vh + 20px);
+  }
+}
+
+@media (max-width: 64em) {
+  .m2Head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .m2Head .m2Source {
+    text-align: left;
+  }
+  .m2Head .m2Source br {
+    display: none;
+  }
+}
+
+/* 矮螢幕：結果區塊緊湊一點，讓下面的地區列表多露出幾列 */
+@media (min-width: 64.0625em) and (max-height: 820px) {
+  .m2Head h1 {
+    font-size: 26px;
+  }
+  .m2Head p {
+    font-size: 13px;
+  }
+  .m2Place {
+    font-size: 26px;
+  }
+  .m2Meta {
+    margin-bottom: 8px;
+  }
+  .m2Result {
+    padding: 6px 0;
+    row-gap: 3px;
+  }
+  .m2Pct {
+    font-size: 26px;
+  }
+  .m2Result:not(.isWinner) .m2Pct {
+    font-size: 21px;
+  }
+  .m2Bar {
+    height: 6px;
+  }
+  .m2Lead {
+    padding: 6px 0 10px;
+  }
+  .m2AreasHead {
+    padding: 6px 24px;
+  }
+  .m2Area {
+    padding: 5px 12px;
   }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { geoIdentity, geoPath } from "d3-geo";
 import { feature, mesh } from "topojson-client";
 // taiwan-atlas：內政部界線資料，已投影好（金門、馬祖、澎湖排成小框）
@@ -32,9 +32,21 @@ const townPaths = towns.map((f) => ({
   d: path(f),
 }));
 const insetPath = path(feature(topo, topo.objects.compBorders));
+// 只畫兩區之間的界線（海岸線不描邊，輪廓才乾淨）
 const countyBorders = path(
   mesh(topo, topo.objects.counties, (a, b) => a !== b)
 );
+const townBordersOf = (county) =>
+  path(
+    mesh(
+      topo,
+      topo.objects.towns,
+      (a, b) =>
+        a !== b &&
+        normName(a.properties.COUNTYNAME) === county &&
+        normName(b.properties.COUNTYNAME) === county
+    )
+  );
 
 /**
  * 台灣地圖（縣市 → 鄉鎮）
@@ -74,6 +86,17 @@ const TaiwanMap = ({
   const visibleTowns = selectedCounty
     ? townPaths.filter((t) => t.county === selected)
     : [];
+  const townBorders = useMemo(
+    () => (selected ? townBordersOf(selected) : null),
+    [selected]
+  );
+
+  // 外框標示：滑過的（地圖或列表）和選到的鄉鎮，畫在最上層才不會被鄰居蓋住
+  const outlineOf = (name) =>
+    (selectedCounty ? visibleTowns : countyPaths).find((r) => r.name === name)
+      ?.d;
+  const hoverD = highlight ? outlineOf(highlight) : null;
+  const selectedD = town ? outlineOf(town) : null;
 
   // 選了縣市就放大到那個縣市
   let zoom = "translate(0px, 0px) scale(1)";
@@ -114,14 +137,11 @@ const TaiwanMap = ({
         <g className="twMapZoom" style={{ transform: zoom }}>
           {countyPaths.map((c) => {
             const isOther = selectedCounty && c.name !== selected;
-            const isActive = !selectedCounty && highlight === c.name;
             return (
               <path
                 key={c.name}
                 d={c.d}
-                className={`twCounty${isOther ? " isDim" : ""}${
-                  isActive ? " isHighlight" : ""
-                }`}
+                className={`twCounty${isOther ? " isDim" : ""}`}
                 fill={selectedCounty ? undefined : fills.get(c.name)}
                 tabIndex={selectedCounty && !isOther ? -1 : 0}
                 role="button"
@@ -138,9 +158,7 @@ const TaiwanMap = ({
               <path
                 key={t.name}
                 d={t.d}
-                className={`twTown${t.name === town ? " isSelected" : ""}${
-                  highlight === t.name ? " isHighlight" : ""
-                }`}
+                className="twTown"
                 fill={fills.get(t.name)}
                 tabIndex={0}
                 role="button"
@@ -152,8 +170,13 @@ const TaiwanMap = ({
               />
             );
           })}
+          {townBorders && <path d={townBorders} className="twTownBorder" />}
           <path d={countyBorders} className="twBorder" />
           <path d={insetPath} className="twInset" />
+          {selectedD && <path d={selectedD} className="twOutline isSelected" />}
+          {hoverD && hoverD !== selectedD && (
+            <path d={hoverD} className="twOutline" />
+          )}
         </g>
       </svg>
 

@@ -204,7 +204,18 @@ header .wrap {
   font-size: 28px;
   font-weight: 600;
   line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
+}
+/* 選單有 5 項，中等寬度時字小一點才不會換行 */
+@media (max-width: 90em) {
+  .menu a {
+    font-size: 22px;
+  }
+  header li img {
+    width: 24px;
+    height: 24px;
+  }
 }
 .menu a img {
   flex: none;

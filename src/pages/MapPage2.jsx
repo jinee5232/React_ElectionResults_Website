@@ -163,8 +163,15 @@ const MapPage2 = () => {
   return (
     <div className="m2">
       <div className="m2Head">
-        <h1>2020 總統大選開票結果</h1>
-        <p>點地圖或右邊列表，查看各縣市、鄉鎮市區的得票。</p>
+        <div>
+          <h1>2020 總統大選開票結果</h1>
+          <p>點地圖或右邊列表，查看各縣市、鄉鎮市區的得票。</p>
+        </div>
+        <p className="m2Source">
+          資料來源：政府資料開放平台
+          <br />
+          網站版權所有 ◎▼◎
+        </p>
       </div>
 
       <div className="m2Sheet">
@@ -206,35 +213,32 @@ const MapPage2 = () => {
             {focusCandidate ? (
               <>
                 <p>{focusCandidate.name}得票率</p>
-                <div
+                <span className="num">{domain[0]}%</span>
+                <i
                   className="m2Ramp"
                   style={{
                     background: `linear-gradient(to right, ${mix(focusCandidate.color, 0)}, ${focusCandidate.color})`,
                   }}
-                ></div>
-                <div className="m2Scale num">
-                  <span>{domain[0]}%</span>
-                  <span>{domain[1]}%</span>
-                </div>
+                ></i>
+                <span className="num">{domain[1]}%</span>
               </>
             ) : (
               <>
                 <p>勝出者，顏色越深贏越多</p>
                 {winnersHere.map((c) => (
-                  <div className="m2RampRow" key={c.key}>
-                    <span>{c.name}</span>
-                    <div
+                  <span className="m2RampItem" key={c.key}>
+                    {c.name}
+                    <i
                       className="m2Ramp"
                       style={{
                         background: `linear-gradient(to right, ${mix(c.color, 0.3)}, ${c.color})`,
                       }}
-                    ></div>
-                  </div>
+                    ></i>
+                  </span>
                 ))}
-                <div className="m2Scale m2ScaleIndent">
-                  <span>差距 <b className="num">0</b></span>
-                  <span><b className="num">{MARGIN_MAX}+</b> 個百分點</span>
-                </div>
+                <span className="m2LegendNote">
+                  差距 <b className="num">0</b> 到 <b className="num">{MARGIN_MAX}+</b> 個百分點
+                </span>
               </>
             )}
           </div>
